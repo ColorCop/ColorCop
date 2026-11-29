@@ -80,6 +80,36 @@ jobs:
           name: coverage
           path: coverage.xml
 
+      - name: Upload unsigned ColorCop.exe
+        if: github.ref_type == 'tag'
+        id: upload-unsigned-exe
+        uses: actions/upload-artifact@v7
+        with:
+          name: colorcop-exe-unsigned
+          path: ColorCop/Release/ColorCop.exe
+
+      - name: Submit ColorCop.exe signing request
+        if: github.ref_type == 'tag'
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ secrets.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ColorCop
+          artifact-configuration-slug: colorcop-exe
+          signing-policy-slug: test-signing
+          github-artifact-id: ${{ steps.upload-unsigned-exe.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: signed-exe
+
+      - name: Replace unsigned ColorCop.exe
+        if: github.ref_type == 'tag'
+        shell: pwsh
+        run: |
+          Copy-Item `
+            -Path "signed-exe\ColorCop.exe" `
+            -Destination "ColorCop\Release\ColorCop.exe" `
+            -Force
+
       - name: Download VC++ Redistributable
         shell: pwsh
         run: |
@@ -119,6 +149,7 @@ jobs:
           organization-id: ${{ secrets.SIGNPATH_ORGANIZATION_ID }}
           project-slug: ColorCop
           signing-policy-slug: test-signing
+          artifact-configuration-slug: colorcop-installer
           github-artifact-id: ${{ steps.upload-unsigned-installer.outputs.artifact-id }}
           wait-for-completion: true
           output-artifact-directory: signed
