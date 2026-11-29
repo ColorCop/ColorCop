@@ -19,6 +19,29 @@
 #define MONITOR_WORKAREA 0x0002  // use monitor work area
 #define MONITOR_AREA 0x0000      // use monitor entire area
 
+
+/////////////////////////////////////////////////////////////////////////////
+// Crash diagnostics
+
+// cppcheck-suppress constParameterCallback
+LONG WINAPI CrashHandler(EXCEPTION_POINTERS* pExceptionInfo) {
+    CString msg;
+
+    msg.Format(
+        _T("Unhandled exception detected.\n\n")
+        _T("Exception code: 0x%08X\n")
+        _T("Exception address: 0x%p"),
+        pExceptionInfo->ExceptionRecord->ExceptionCode,
+        pExceptionInfo->ExceptionRecord->ExceptionAddress);
+    ::MessageBox(
+        nullptr,
+        msg,
+        _T("ColorCop Crash"),
+        MB_OK | MB_ICONERROR);
+
+    return EXCEPTION_EXECUTE_HANDLER;
+}
+
 /////////////////////////////////////////////////////////////////////////////
 // CColorCopApp
 
@@ -53,6 +76,8 @@ CColorCopApp theApp;
 // CColorCopApp initialization
 
 BOOL CColorCopApp::InitInstance() {
+    SetUnhandledExceptionFilter(CrashHandler);
+
     // Enforce single‑instance mode unless explicitly overridden by the
     // MultipleInstances flag. If another instance is already running,
     // activate its window and terminate this one immediately.
