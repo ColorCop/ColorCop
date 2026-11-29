@@ -400,8 +400,11 @@ BOOL CColorCopDlg::OnInitDialog() {
 
     InitDarkModeAPIs();
 
-    m_StatusBar.SubclassDlgItem(IDC_STATUSBAR, this);
-    m_StatusBar.SetIndicators(kStatusIndicators, _countof(kStatusIndicators));
+    if (m_StatusBar.SubclassDlgItem(IDC_STATUSBAR, this)) {
+        m_StatusBar.SetIndicators(kStatusIndicators, _countof(kStatusIndicators));
+    } else {
+        TRACE(_T("Failed to subclass IDC_STATUSBAR\n"));
+    }
 
     ApplyTheme();
 
