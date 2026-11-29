@@ -9,7 +9,8 @@
 #include "ColorCop.h"
 #include "ColorCopDlg.h"
 #include "Defaults.h"
-#include <shlobj.h>  // SHGetKnownFolderPath, FOLDERID_LocalAppData
+#include <shlobj.h>    // SHGetKnownFolderPath, FOLDERID_LocalAppData
+#include <commctrl.h>  // InitCommonControlsEx, INITCOMMONCONTROLSEX
 
 #define INI_FILE _T("\\Color_Cop.dat")
 #define INI_FILE_DIR _T("\\ColorCop")
@@ -77,6 +78,12 @@ CColorCopApp theApp;
 
 BOOL CColorCopApp::InitInstance() {
     SetUnhandledExceptionFilter(CrashHandler);
+
+    // Initialize Windows Common Controls (required for msctls_statusbar32 and tooltips)
+    INITCOMMONCONTROLSEX icex{};
+    icex.dwSize = sizeof(INITCOMMONCONTROLSEX);
+    icex.dwICC = ICC_WIN95_CLASSES | ICC_BAR_CLASSES | ICC_STANDARD_CLASSES;
+    InitCommonControlsEx(&icex);
 
     // Enforce single‑instance mode unless explicitly overridden by the
     // MultipleInstances flag. If another instance is already running,
@@ -158,7 +165,7 @@ std::filesystem::path CColorCopApp::GetSettingsFolder() {
 }
 
 void CColorCopApp::ClipOrCenterWindowToMonitor(HWND hwnd, UINT flags) {
-    (void)flags;  // explicitly mark unused to avoid a warning
+    (void) flags;  // explicitly mark unused to avoid a warning
 
     RECT rc{};
 
