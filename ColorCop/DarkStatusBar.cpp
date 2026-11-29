@@ -4,9 +4,9 @@
 #include "pch.h"
 #include "DarkStatusBar.h"
 
-IMPLEMENT_DYNAMIC(CDarkStatusBar, CStatusBar)
+IMPLEMENT_DYNAMIC(CDarkStatusBar, CStatusBarCtrl)
 
-BEGIN_MESSAGE_MAP(CDarkStatusBar, CStatusBar)
+BEGIN_MESSAGE_MAP(CDarkStatusBar, CStatusBarCtrl)
     ON_WM_PAINT()
 END_MESSAGE_MAP()
 
@@ -47,13 +47,14 @@ void CDarkStatusBar::OnPaint() {
 
     // Draw each pane individually so text colors remain consistent with the
     // selected light or dark theme.
-    int nParts = GetCount();
+    const int nParts = GetParts(0, nullptr);
     for (int i = 0; i < nParts; i++) {
         CRect part;
-        GetItemRect(i, &part);
+        if (!GetRect(i, &part)) {
+            continue;
+        }
 
-        CString text;
-        GetPaneText(i, text);
+        CString text = GetText(i);
 
         dc.SetTextColor(m_clrText);
         dc.SetBkColor(m_clrBack);
@@ -69,6 +70,7 @@ void CDarkStatusBar::OnPaint() {
             pOldFont = dc.SelectObject(pFont);
         }
 
+        part.left += 4;
         dc.DrawText(
             text,
             part,

@@ -40,11 +40,6 @@ constexpr int kMinZoom = 1;
 // Maximum zoom level for the magnifier (16x)
 constexpr int kMaxZoom = 16;
 
-static const UINT kStatusIndicators[] = {
-    ID_SEPARATOR  // single pane
-};
-
-
 #include "AboutDlg.h"
 
 // Dark mode API function pointers (undocumented)
@@ -401,7 +396,8 @@ BOOL CColorCopDlg::OnInitDialog() {
     InitDarkModeAPIs();
 
     if (m_StatusBar.SubclassDlgItem(IDC_STATUSBAR, this)) {
-        m_StatusBar.SetIndicators(kStatusIndicators, _countof(kStatusIndicators));
+        int paneWidths[] = {-1};
+        m_StatusBar.SetParts(_countof(paneWidths), paneWidths);
     } else {
         TRACE(_T("Failed to subclass IDC_STATUSBAR\n"));
     }
@@ -2798,7 +2794,7 @@ void CColorCopDlg::OnPopupExit() {
 }
 
 void CColorCopDlg::SetStatusBarText(LPCTSTR statusText) {
-    m_StatusBar.SetPaneText(0, statusText);
+    m_StatusBar.SetText(statusText, 0, 0);
 }
 
 void CColorCopDlg::SetStatusBarText(UINT strResource, int toggleVal) {
@@ -2815,7 +2811,7 @@ void CColorCopDlg::SetStatusBarText(UINT strResource, int toggleVal) {
         text += _T(" ") + off;
     }
 
-    m_StatusBar.SetPaneText(0, text);
+    m_StatusBar.SetText(text, 0, 0);
 }
 
 BOOL CColorCopDlg::OnMouseWheel(UINT nFlags, int16_t zDelta, CPoint pt) {
