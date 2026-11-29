@@ -158,10 +158,20 @@ std::filesystem::path CColorCopApp::GetSettingsFolder() {
 }
 
 void CColorCopApp::ClipOrCenterWindowToMonitor(HWND hwnd, UINT flags) {
-    (void) flags;  // explicitly mark unused to avoid a warning
-    RECT rc;
-    GetWindowRect(hwnd, &rc);
-    SetWindowPos(hwnd, NULL, rc.left, rc.top, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
+    (void)flags;  // explicitly mark unused to avoid a warning
+
+    RECT rc{};
+
+    // GetForegroundWindow() may return nullptr and GetWindowRect() can fail.
+    // Avoid persisting uninitialized coordinates into WinLocX/WinLocY.
+    if (hwnd == nullptr || !GetWindowRect(hwnd, &rc)) {
+        TRACE(_T("Unable to obtain window position; using default coordinates.\n"));
+
+        dlg.WinLocX = kDefaultWinLocX;
+        dlg.WinLocY = kDefaultWinLocY;
+        return;
+    }
+
     dlg.WinLocX = rc.left;
     dlg.WinLocY = rc.top;
 }
