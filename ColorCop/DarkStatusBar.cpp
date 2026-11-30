@@ -19,11 +19,6 @@ END_MESSAGE_MAP()
 // and text colors for custom application themes, so this control paints its
 // own background and pane text using theme-provided colors.
 //
-// Text is rendered using the status bar's assigned font rather than the
-// default memory-DC font. This preserves visual consistency with the rest
-// of the UI while remaining defensive against invalid or unavailable font
-// handles during initialization.
-//
 void CDarkStatusBar::SetTheme(bool dark) {
     if (dark) {
         m_clrBack = RGB(32, 32, 32);
@@ -59,27 +54,10 @@ void CDarkStatusBar::OnPaint() {
         dc.SetTextColor(m_clrText);
         dc.SetBkColor(m_clrBack);
 
-        // Draw using the status bar's font rather than the default font
-        // selected into the paint DC. Validate the font before selecting it
-        // because status bar initialization order can vary during startup.
-        CFont* pOldFont = nullptr;
-
-        if (CFont* pFont = GetFont();
-            pFont != nullptr &&
-            pFont->GetSafeHandle() != nullptr) {
-            pOldFont = dc.SelectObject(pFont);
-        }
-
-        part.left += 4;
         dc.DrawText(
             text,
             part,
             DT_LEFT | DT_VCENTER | DT_SINGLELINE |
                 DT_END_ELLIPSIS);
-
-        // Restore the original DC font before continuing.
-        if (pOldFont != nullptr) {
-            dc.SelectObject(pOldFont);
-        }
     }
 }
