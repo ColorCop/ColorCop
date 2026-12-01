@@ -24,16 +24,42 @@
 /////////////////////////////////////////////////////////////////////////////
 // Crash diagnostics
 
+static CString GetModuleNameForAddress(LPCVOID address) {
+    MEMORY_BASIC_INFORMATION mbi{};
+
+    if (VirtualQuery(address, &mbi, sizeof(mbi)) == 0) {
+        return _T("(unknown)");
+    }
+
+    TCHAR modulePath[MAX_PATH]{};
+
+    if (GetModuleFileName(
+            static_cast<HMODULE>(mbi.AllocationBase),
+            modulePath,
+            _countof(modulePath)) == 0) {
+        return _T("(unknown)");
+    }
+
+    return CString(modulePath);
+}
+
 // cppcheck-suppress constParameterCallback
 LONG WINAPI CrashHandler(EXCEPTION_POINTERS* pExceptionInfo) {
     CString msg;
 
+    CString module =
+        GetModuleNameForAddress(
+            pExceptionInfo->ExceptionRecord->ExceptionAddress);
+
     msg.Format(
         _T("Unhandled exception detected.\n\n")
         _T("Exception code: 0x%08X\n")
-        _T("Exception address: 0x%p"),
+        _T("Exception address: 0x%p\n")
+        _T("Module: %s"),
         pExceptionInfo->ExceptionRecord->ExceptionCode,
-        pExceptionInfo->ExceptionRecord->ExceptionAddress);
+        pExceptionInfo->ExceptionRecord->ExceptionAddress,
+        module.GetString());
+
     ::MessageBox(
         nullptr,
         msg,
