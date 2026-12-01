@@ -128,7 +128,7 @@ jobs:
           Write-Host $sig.SignerCertificate.Subject
 
       - name: Build Installer
-        uses: Minionguyjpro/Inno-Setup-Action@v1.2.9
+        uses: Minionguyjpro/Inno-Setup-Action@v1.3.0
         with:
           path: ColorCop\installer\colorcop.iss
           options: /O+
