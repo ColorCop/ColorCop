@@ -124,6 +124,7 @@ CColorCopDlg::CColorCopDlg(CWnd* pParent /*=NULL*/)
       m_FloatPrecision(kDefaultFloatPrecision) {
 
     m_brDarkMode.CreateSolidBrush(RGB(32, 32, 32));
+    m_brDarkEdit.CreateSolidBrush(RGB(45, 45, 45));
     m_clrText = RGB(220, 220, 220);
 }
 
@@ -158,6 +159,7 @@ void CColorCopDlg::DoDataExchange(CDataExchange* pDX) {
     DDX_Text(pDX, IDC_CYAN, m_Cyan);
     DDX_Text(pDX, IDC_MAGENTA, m_Magenta);
     DDX_Text(pDX, IDC_YELLOW, m_Yellow);
+    DDX_Control(pDX, IDC_STATUSBAR, m_StatusText);
     //}}AFX_DATA_MAP // NOLINT(whitespace/comments)
 }
 
@@ -394,13 +396,6 @@ BOOL CColorCopDlg::OnInitDialog() {
     }
 
     InitDarkModeAPIs();
-
-    if (m_StatusBar.SubclassDlgItem(IDC_STATUSBAR, this)) {
-        int paneWidths[] = {-1};
-        m_StatusBar.SetParts(_countof(paneWidths), paneWidths);
-    } else {
-        TRACE(_T("Failed to subclass IDC_STATUSBAR\n"));
-    }
 
     ApplyTheme();
 
@@ -1662,8 +1657,6 @@ void CColorCopDlg::ApplyTheme() {
                           DWMWA_USE_IMMERSIVE_DARK_MODE,
                           &dark,
                           sizeof(dark));
-    // Tell the status bar to update its colors
-    m_StatusBar.SetTheme(useDark);
 
     Invalidate(TRUE);
     UpdateWindow();
@@ -2794,7 +2787,9 @@ void CColorCopDlg::OnPopupExit() {
 }
 
 void CColorCopDlg::SetStatusBarText(LPCTSTR statusText) {
-    m_StatusBar.SetText(statusText, 0, 0);
+    if (::IsWindow(m_StatusText.GetSafeHwnd())) {
+        m_StatusText.SetWindowText(statusText);
+    }
 }
 
 void CColorCopDlg::SetStatusBarText(UINT strResource, int toggleVal) {
@@ -2811,7 +2806,9 @@ void CColorCopDlg::SetStatusBarText(UINT strResource, int toggleVal) {
         text += _T(" ") + off;
     }
 
-    m_StatusBar.SetText(text, 0, 0);
+    if (::IsWindow(m_StatusText.GetSafeHwnd())) {
+        m_StatusText.SetWindowText(text);
+    }
 }
 
 BOOL CColorCopDlg::OnMouseWheel(UINT nFlags, int16_t zDelta, CPoint pt) {
@@ -3529,18 +3526,24 @@ HBRUSH CColorCopDlg::OnCtlColor(CDC* pDC, CWnd* pWnd, UINT nCtlColor) {
     if (!::IsWindow(pWnd->GetSafeHwnd()))
         return CDialog::OnCtlColor(pDC, pWnd, nCtlColor);
 
+    constexpr COLORREF kDarkBackground = RGB(32, 32, 32);
+    constexpr COLORREF kDarkEdit = RGB(45, 45, 45);
+
     switch (nCtlColor) {
     case CTLCOLOR_DLG:
     case CTLCOLOR_STATIC:
-    case CTLCOLOR_EDIT:
-        pDC->SetBkColor(RGB(32, 32, 32));
+        pDC->SetBkColor(kDarkBackground);
         pDC->SetTextColor(m_clrText);
-        return (HBRUSH) m_brDarkMode.GetSafeHandle();
+        return (HBRUSH)m_brDarkMode.GetSafeHandle();
+
+    case CTLCOLOR_EDIT:
+        pDC->SetBkColor(kDarkEdit);
+        pDC->SetTextColor(m_clrText);
+        return (HBRUSH)m_brDarkEdit.GetSafeHandle();
     }
 
     return CDialog::OnCtlColor(pDC, pWnd, nCtlColor);
 }
-
 
 BOOL CColorCopDlg::OnEraseBkgnd(CDC* pDC) {
     if (m_Appflags & DarkMode) {

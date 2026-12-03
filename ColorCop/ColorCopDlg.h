@@ -9,7 +9,6 @@
 #include <cstdint>
 
 #include "Defaults.h"
-#include "DarkStatusBar.h"
 
 constexpr double HUE_ROTATION_STEP = 60.0 / 360.0;  // one-sixth of the color wheel
 constexpr double SAT_LIGHT_SHIFT = 0.15;            // amount to adjust saturation/lightness
@@ -156,10 +155,11 @@ class CColorCopDlg : public CDialog {
     BOOL bRelativePosition;
     BOOL m_MagDrop;
 
-    CDarkStatusBar m_StatusBar;
+    CStatic m_StatusText;
     CToolTipCtrl m_ToolTip;
 
     CBrush m_brDarkMode;
+    CBrush m_brDarkEdit;
     COLORREF m_clrText;
 
     int smHeight;
