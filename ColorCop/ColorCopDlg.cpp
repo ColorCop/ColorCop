@@ -124,6 +124,7 @@ CColorCopDlg::CColorCopDlg(CWnd* pParent /*=NULL*/)
       m_FloatPrecision(kDefaultFloatPrecision) {
 
     m_brDarkMode.CreateSolidBrush(RGB(32, 32, 32));
+    m_brDarkEdit.CreateSolidBrush(RGB(45, 45, 45));
     m_clrText = RGB(220, 220, 220);
 }
 
@@ -3538,12 +3539,11 @@ HBRUSH CColorCopDlg::OnCtlColor(CDC* pDC, CWnd* pWnd, UINT nCtlColor) {
     case CTLCOLOR_EDIT:
         pDC->SetBkColor(kDarkEdit);
         pDC->SetTextColor(m_clrText);
-        return m_brDarkEdit;
+        return (HBRUSH)m_brDarkEdit.GetSafeHandle();
     }
 
     return CDialog::OnCtlColor(pDC, pWnd, nCtlColor);
 }
-
 
 BOOL CColorCopDlg::OnEraseBkgnd(CDC* pDC) {
     if (m_Appflags & DarkMode) {

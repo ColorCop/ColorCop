@@ -159,6 +159,7 @@ class CColorCopDlg : public CDialog {
     CToolTipCtrl m_ToolTip;
 
     CBrush m_brDarkMode;
+    CBrush m_brDarkEdit;
     COLORREF m_clrText;
 
     int smHeight;
