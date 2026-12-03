@@ -1370,16 +1370,19 @@ void CColorCopDlg::OnChangeYellow() {
 }
 
 void CColorCopDlg::OnColorPick() {
-    // set up the common windows color dialog
-    CColorDialog dlgcolor;
-    dlgcolor.m_cc.rgbResult = RGB(m_Reddec, m_Greendec, m_Bluedec);
-    dlgcolor.m_cc.Flags = CC_RGBINIT | CC_FULLOPEN;
-    dlgcolor.m_cc.lpCustColors = CustColorBank;  // pointer to custom colors aray
+    // Initialize the color dialog with the current color and show custom colors.
+    CColorDialog dlgColor(
+        RGB(m_Reddec, m_Greendec, m_Bluedec),
+        CC_RGBINIT | CC_FULLOPEN,
+        this);
+
+    // Persist custom colors between dialog invocations.
+    dlgColor.m_cc.lpCustColors = CustColorBank;
 
     // show the dialog
-    if (dlgcolor.DoModal() == IDOK) {
+    if (dlgColor.DoModal() == IDOK) {
         // if they pressed OK
-        const COLORREF temp = dlgcolor.GetColor();
+        const COLORREF temp = dlgColor.GetColor();
 
         m_Reddec = GetRValue(temp);
         m_Greendec = GetGValue(temp);
