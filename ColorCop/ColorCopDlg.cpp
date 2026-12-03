@@ -158,6 +158,7 @@ void CColorCopDlg::DoDataExchange(CDataExchange* pDX) {
     DDX_Text(pDX, IDC_CYAN, m_Cyan);
     DDX_Text(pDX, IDC_MAGENTA, m_Magenta);
     DDX_Text(pDX, IDC_YELLOW, m_Yellow);
+    DDX_Control(pDX, IDC_STATUSBAR, m_StatusText);
     //}}AFX_DATA_MAP // NOLINT(whitespace/comments)
 }
 
@@ -394,13 +395,6 @@ BOOL CColorCopDlg::OnInitDialog() {
     }
 
     InitDarkModeAPIs();
-
-    if (m_StatusBar.SubclassDlgItem(IDC_STATUSBAR, this)) {
-        int paneWidths[] = {-1};
-        m_StatusBar.SetParts(_countof(paneWidths), paneWidths);
-    } else {
-        TRACE(_T("Failed to subclass IDC_STATUSBAR\n"));
-    }
 
     ApplyTheme();
 
@@ -1662,8 +1656,6 @@ void CColorCopDlg::ApplyTheme() {
                           DWMWA_USE_IMMERSIVE_DARK_MODE,
                           &dark,
                           sizeof(dark));
-    // Tell the status bar to update its colors
-    m_StatusBar.SetTheme(useDark);
 
     Invalidate(TRUE);
     UpdateWindow();
@@ -2794,7 +2786,9 @@ void CColorCopDlg::OnPopupExit() {
 }
 
 void CColorCopDlg::SetStatusBarText(LPCTSTR statusText) {
-    m_StatusBar.SetText(statusText, 0, 0);
+    if (::IsWindow(m_StatusText.GetSafeHwnd())) {
+        m_StatusText.SetWindowText(statusText);
+    }
 }
 
 void CColorCopDlg::SetStatusBarText(UINT strResource, int toggleVal) {
@@ -2811,7 +2805,9 @@ void CColorCopDlg::SetStatusBarText(UINT strResource, int toggleVal) {
         text += _T(" ") + off;
     }
 
-    m_StatusBar.SetText(text, 0, 0);
+    if (::IsWindow(m_StatusText.GetSafeHwnd())) {
+        m_StatusText.SetWindowText(text);
+    }
 }
 
 BOOL CColorCopDlg::OnMouseWheel(UINT nFlags, int16_t zDelta, CPoint pt) {
