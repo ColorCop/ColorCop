@@ -3525,13 +3525,20 @@ HBRUSH CColorCopDlg::OnCtlColor(CDC* pDC, CWnd* pWnd, UINT nCtlColor) {
     if (!::IsWindow(pWnd->GetSafeHwnd()))
         return CDialog::OnCtlColor(pDC, pWnd, nCtlColor);
 
+    constexpr COLORREF kDarkBackground = RGB(32, 32, 32);
+    constexpr COLORREF kDarkEdit = RGB(45, 45, 45);
+
     switch (nCtlColor) {
     case CTLCOLOR_DLG:
     case CTLCOLOR_STATIC:
-    case CTLCOLOR_EDIT:
-        pDC->SetBkColor(RGB(32, 32, 32));
+        pDC->SetBkColor(kDarkBackground);
         pDC->SetTextColor(m_clrText);
-        return (HBRUSH) m_brDarkMode.GetSafeHandle();
+        return (HBRUSH)m_brDarkMode.GetSafeHandle();
+
+    case CTLCOLOR_EDIT:
+        pDC->SetBkColor(kDarkEdit);
+        pDC->SetTextColor(m_clrText);
+        return m_brDarkEdit;
     }
 
     return CDialog::OnCtlColor(pDC, pWnd, nCtlColor);
