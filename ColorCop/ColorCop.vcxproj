@@ -131,7 +131,6 @@
     <ClCompile Include="AboutDlg.cpp" />
     <ClCompile Include="ColorCop.cpp" />
     <ClCompile Include="ColorCopDlg.cpp" />
-    <ClCompile Include="DarkStatusBar.cpp" />
     <ClCompile Include="Label.cpp" />
     <ClCompile Include="pch.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
@@ -146,7 +145,6 @@
     <ClInclude Include="AboutDlg.h" />
     <ClInclude Include="ColorCop.h" />
     <ClInclude Include="ColorCopDlg.h" />
-    <ClInclude Include="DarkStatusBar.h" />
     <ClInclude Include="Defaults.h" />
     <ClInclude Include="SamplingBounds.h" />
     <ClInclude Include="GdiHelpers.h" />
