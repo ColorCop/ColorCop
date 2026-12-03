@@ -22,7 +22,7 @@ target_link_libraries(ColorCopTests PRIVATE
 )
 
 if(MSVC)
-    target_compile_options(ColorCopTests PRIVATE /W4 /permissive- /Zc:__cplusplus)
+    target_compile_options(ColorCopTests PRIVATE /W4 /WX /permissive- /Zc:__cplusplus)
 endif()
 
 include(CTest)

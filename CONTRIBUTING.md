@@ -9,9 +9,9 @@ This document describes the development workflow, testing expectations, architec
 ### Requirements
 
 - Windows 10 or Windows 11
-- Visual Studio 2022
-- MFC components installed
-- Git
+- Visual Studio with the **v145** C++ toolset and MFC components installed
+- [vcpkg](https://learn.microsoft.com/en-us/vcpkg/) — resolves manifest dependencies and builds `ColorCopTests` (set `VCPKG_ROOT` or enable Visual Studio integration)
+- [just](https://just.systems/) — runs `just test` and `just lint` locally
 
 ### Clone
 
