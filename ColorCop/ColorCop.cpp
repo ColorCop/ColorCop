@@ -12,9 +12,6 @@
 #include <shlobj.h>    // SHGetKnownFolderPath, FOLDERID_LocalAppData
 #include <commctrl.h>  // InitCommonControlsEx, INITCOMMONCONTROLSEX
 
-#define INI_FILE _T("\\Color_Cop.dat")
-#define INI_FILE_DIR _T("\\ColorCop")
-
 
 /////////////////////////////////////////////////////////////////////////////
 // Crash diagnostics
@@ -211,10 +208,6 @@ BOOL CColorCopApp::InitApplication() {
             LoadDefaultSettings();
         }
     } else {
-        // First time running ColorCop
-        if (!m_PortableMode) {
-            CreateDirectory(settingsFolder.wstring().c_str(), NULL);
-        }
         LoadDefaultSettings();
     }
 
@@ -259,8 +252,8 @@ void CColorCopApp::CloseApplication() {
 
 
     if (!m_PortableMode) {
-        // Ensure folder exists in installed mode
-        CreateDirectory(settingsFolder.wstring().c_str(), NULL);
+        // Ensure the settings directory exists before saving Color_Cop.dat.
+        std::filesystem::create_directories(settingsFolder);
     }
 
     CFile file;
