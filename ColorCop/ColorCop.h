@@ -37,7 +37,6 @@ class CColorCopApp : public CWinApp {
      protected:
     void CloseApplication();
     void LoadDefaultSettings();
-    void ClipOrCenterWindowToMonitor(HWND hwnd, UINT flags);
     void ClipOrCenterRectToMonitor(LPRECT prc, UINT flags);
     bool InstanceRunning();
     HANDLE m_hMutex;

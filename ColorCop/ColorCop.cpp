@@ -15,11 +15,6 @@
 #define INI_FILE _T("\\Color_Cop.dat")
 #define INI_FILE_DIR _T("\\ColorCop")
 
-#define MONITOR_CENTER 0x0001    // center rect to monitor
-#define MONITOR_CLIP 0x0000      // clip rect to monitor
-#define MONITOR_WORKAREA 0x0002  // use monitor work area
-#define MONITOR_AREA 0x0000      // use monitor entire area
-
 
 /////////////////////////////////////////////////////////////////////////////
 // Crash diagnostics
@@ -32,7 +27,6 @@ static CString GetModuleNameForAddress(LPCVOID address) {
     }
 
     TCHAR modulePath[MAX_PATH]{};
-
     if (GetModuleFileName(
             static_cast<HMODULE>(mbi.AllocationBase),
             modulePath,
@@ -190,25 +184,6 @@ std::filesystem::path CColorCopApp::GetSettingsFolder() {
     return std::filesystem::current_path() / "ColorCop";
 }
 
-void CColorCopApp::ClipOrCenterWindowToMonitor(HWND hwnd, UINT flags) {
-    (void) flags;  // explicitly mark unused to avoid a warning
-
-    RECT rc{};
-
-    // GetForegroundWindow() may return nullptr and GetWindowRect() can fail.
-    // Avoid persisting uninitialized coordinates into WinLocX/WinLocY.
-    if (hwnd == nullptr || !GetWindowRect(hwnd, &rc)) {
-        TRACE(_T("Unable to obtain window position; using default coordinates.\n"));
-
-        dlg.WinLocX = kDefaultWinLocX;
-        dlg.WinLocY = kDefaultWinLocY;
-        return;
-    }
-
-    dlg.WinLocX = rc.left;
-    dlg.WinLocY = rc.top;
-}
-
 BOOL CColorCopApp::InitApplication() {
     // Detect portable‑mode command‑line switches (restores pre‑5.3 behavior)
     CString cmd = GetCommandLine();
@@ -234,7 +209,6 @@ BOOL CColorCopApp::InitApplication() {
             e->Delete();
             TRACE(_T("Settings file corrupt or incompatible. Loading defaults.\n"));
             LoadDefaultSettings();
-            ClipOrCenterWindowToMonitor(::GetForegroundWindow(), MONITOR_CENTER);
         }
     } else {
         // First time running ColorCop
@@ -242,7 +216,6 @@ BOOL CColorCopApp::InitApplication() {
             CreateDirectory(settingsFolder.wstring().c_str(), NULL);
         }
         LoadDefaultSettings();
-        ClipOrCenterWindowToMonitor(::GetForegroundWindow(), MONITOR_CENTER);
     }
 
 
