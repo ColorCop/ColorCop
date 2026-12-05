@@ -124,8 +124,8 @@
       <WarningLevel>Level4</WarningLevel>
       <SDLCheck>true</SDLCheck>
       <AdditionalIncludeDirectories>
-        $(SolutionDir)ColorCop;
-        $(SolutionDir)vcpkg_installed\x86-windows\include;
+        $(ProjectDir)..\ColorCop;
+        $(ProjectDir)..\vcpkg_installed\x86-windows\include;
         %(AdditionalIncludeDirectories)
       </AdditionalIncludeDirectories>
       <ConformanceMode>true</ConformanceMode>
@@ -135,8 +135,8 @@
     <Link>
       <SubSystem>Console</SubSystem>
       <AdditionalLibraryDirectories>
-        $(SolutionDir)vcpkg_installed\x86-windows\debug\lib;
-        $(SolutionDir)vcpkg_installed\x86-windows\debug\lib\manual-link;
+        $(ProjectDir)..\vcpkg_installed\x86-windows\debug\lib;
+        $(ProjectDir)..\vcpkg_installed\x86-windows\debug\lib\manual-link;
         %(AdditionalLibraryDirectories)
       </AdditionalLibraryDirectories>
       <AdditionalDependencies>
@@ -154,8 +154,8 @@
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <SDLCheck>true</SDLCheck>
       <AdditionalIncludeDirectories>
-        $(SolutionDir)ColorCop;
-        $(SolutionDir)vcpkg_installed\x86-windows\include;
+        $(ProjectDir)..\ColorCop;
+        $(ProjectDir)..\vcpkg_installed\x86-windows\include;
         %(AdditionalIncludeDirectories)
       </AdditionalIncludeDirectories>
       <ConformanceMode>true</ConformanceMode>
@@ -165,8 +165,8 @@
     <Link>
       <SubSystem>Console</SubSystem>
       <AdditionalLibraryDirectories>
-        $(SolutionDir)vcpkg_installed\x86-windows\lib;
-        $(SolutionDir)vcpkg_installed\x86-windows\lib\manual-link;
+        $(ProjectDir)..\vcpkg_installed\x86-windows\lib;
+        $(ProjectDir)..\vcpkg_installed\x86-windows\lib\manual-link;
         %(AdditionalLibraryDirectories)
       </AdditionalLibraryDirectories>
       <AdditionalDependencies>
@@ -182,8 +182,8 @@
       <WarningLevel>Level4</WarningLevel>
       <SDLCheck>true</SDLCheck>
       <AdditionalIncludeDirectories>
-        $(SolutionDir)ColorCop;
-        $(SolutionDir)vcpkg_installed\x64-windows\include;
+        $(ProjectDir)..\ColorCop;
+        $(ProjectDir)..\vcpkg_installed\x64-windows\include;
         %(AdditionalIncludeDirectories)
       </AdditionalIncludeDirectories>
       <ConformanceMode>true</ConformanceMode>
@@ -193,8 +193,8 @@
     <Link>
       <SubSystem>Console</SubSystem>
       <AdditionalLibraryDirectories>
-        $(SolutionDir)vcpkg_installed\x64-windows\debug\lib;
-        $(SolutionDir)vcpkg_installed\x64-windows\debug\lib\manual-link;
+        $(ProjectDir)..\vcpkg_installed\x64-windows\debug\lib;
+        $(ProjectDir)..\vcpkg_installed\x64-windows\debug\lib\manual-link;
         %(AdditionalLibraryDirectories)
       </AdditionalLibraryDirectories>
       <AdditionalDependencies>
@@ -212,8 +212,8 @@
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <SDLCheck>true</SDLCheck>
       <AdditionalIncludeDirectories>
-        $(SolutionDir)ColorCop;
-        $(SolutionDir)vcpkg_installed\x64-windows\include;
+        $(ProjectDir)..\ColorCop;
+        $(ProjectDir)..\vcpkg_installed\x64-windows\include;
         %(AdditionalIncludeDirectories)
       </AdditionalIncludeDirectories>
       <ConformanceMode>true</ConformanceMode>
@@ -223,8 +223,8 @@
     <Link>
       <SubSystem>Console</SubSystem>
       <AdditionalLibraryDirectories>
-        $(SolutionDir)vcpkg_installed\x64-windows\lib;
-        $(SolutionDir)vcpkg_installed\x64-windows\lib\manual-link;
+        $(ProjectDir)..\vcpkg_installed\x64-windows\lib;
+        $(ProjectDir)..\vcpkg_installed\x64-windows\lib\manual-link;
         %(AdditionalLibraryDirectories)
       </AdditionalLibraryDirectories>
       <AdditionalDependencies>
