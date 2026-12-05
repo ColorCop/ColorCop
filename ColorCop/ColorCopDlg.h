@@ -259,7 +259,6 @@ class CColorCopDlg : public CDialog {
     void FireOptionMenu();
     PBITMAPINFO CreateBitmapInfoStruct(HWND hwnd, HBITMAP hBmp);
     void CreateBMPFile(HWND hwnd, LPTSTR pszFile, PBITMAPINFO pbi, HBITMAP hBMP, HDC hDC);
-    void InitDarkModeAPIs();
     void ChangeColorSpace(bool bRGB);
 
     // Generated message map functions

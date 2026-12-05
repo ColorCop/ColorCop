@@ -42,22 +42,6 @@ constexpr int kMaxZoom = 16;
 
 #include "AboutDlg.h"
 
-// Dark mode API function pointers (undocumented)
-using ShouldAppsUseDarkModeFn = bool(WINAPI)();
-using AllowDarkModeForWindowFn = bool(WINAPI)(HWND, bool);
-using SetPreferredAppModeFn = void(WINAPI)(int);
-
-using ShouldAppsUseDarkMode_t = ShouldAppsUseDarkModeFn*;
-using AllowDarkModeForWindow_t = AllowDarkModeForWindowFn*;
-using SetPreferredAppMode_t = SetPreferredAppModeFn*;
-
-// Function pointers
-static ShouldAppsUseDarkMode_t _ShouldAppsUseDarkMode = nullptr;
-static AllowDarkModeForWindow_t _AllowDarkModeForWindow = nullptr;
-static SetPreferredAppMode_t _SetPreferredAppMode = nullptr;
-
-// Constants
-
 const TCHAR* kpcTrayNotificationMsg_ = _T("color cop tray notification");
 
 CColorCopDlg::CColorCopDlg(CWnd* pParent /*=NULL*/)
@@ -394,8 +378,6 @@ BOOL CColorCopDlg::OnInitDialog() {
         m_EyeLoc.GetWindowRect(&eyerect);
         SetCursorPos(eyerect.CenterPoint().x, eyerect.CenterPoint().y);
     }
-
-    InitDarkModeAPIs();
 
     ApplyTheme();
 
@@ -1651,9 +1633,6 @@ void CColorCopDlg::OnThemeDark() {
 
 void CColorCopDlg::ApplyTheme() {
     BOOL useDark = (m_Appflags & DarkMode);
-
-    if (_SetPreferredAppMode)
-        _SetPreferredAppMode(useDark ? 1 : 0);
 
     BOOL dark = useDark ? TRUE : FALSE;
     DwmSetWindowAttribute(GetSafeHwnd(),
@@ -3345,28 +3324,6 @@ void CColorCopDlg::CreateBMPFile(HWND /*hwnd*/, LPTSTR pszFile,
     if (!CloseHandle(hf)) {
         AfxMessageBox(_T("Could not close BMP file"));
     }
-}
-
-void CColorCopDlg::InitDarkModeAPIs() {
-    HMODULE hUxTheme = LoadLibraryExW(L"uxtheme.dll", nullptr, LOAD_LIBRARY_SEARCH_SYSTEM32);
-    if (!hUxTheme)
-        // No theme handle, so we can't load the functions. This is expected on older versions of Windows.
-        return;
-
-    _ShouldAppsUseDarkMode =
-        reinterpret_cast<ShouldAppsUseDarkMode_t>(
-            GetProcAddress(hUxTheme, MAKEINTRESOURCEA(132)));  // ordinal 132
-
-    _AllowDarkModeForWindow =
-        reinterpret_cast<AllowDarkModeForWindow_t>(
-            GetProcAddress(hUxTheme, MAKEINTRESOURCEA(133)));  // ordinal 133
-
-    _SetPreferredAppMode =
-        reinterpret_cast<SetPreferredAppMode_t>(
-            GetProcAddress(hUxTheme, MAKEINTRESOURCEA(135)));  // ordinal 135
-
-    // Close the handle to the uxtheme.dll after loading the function pointers
-    FreeLibrary(hUxTheme);
 }
 
 // cppcheck-suppress functionStatic
