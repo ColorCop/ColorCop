@@ -11,9 +11,10 @@
 
 #include "ColorTypes.h"
 
+// Maps a CSS named color to its packed Win32 RGB COLORREF value.
 struct NamedColor {
-    std::string_view name;
-    COLORREF color;
+    std::string_view name;  // CSS color name (e.g., "CornflowerBlue").
+    COLORREF color = 0;     // Packed 0x00BBGGRR RGB value; defaults to black (0).
 };
 
 constexpr auto kNamedColors = std::to_array<NamedColor>({
