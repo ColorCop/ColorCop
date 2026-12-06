@@ -88,6 +88,32 @@ jobs:
           name: colorcop-exe-unsigned
           path: ColorCop/Release/ColorCop.exe
 
+      - name: Read version from unsigned ColorCop.exe
+        id: read-exe-version
+        shell: pwsh
+        run: |
+          $exePath = "ColorCop\Release\ColorCop.exe"
+          if (-not (Test-Path $exePath)) {
+            throw "Binary not found at $exePath"
+          }
+
+          $info = (Get-Item $exePath).VersionInfo
+          $rawVersion = if (-not [string]::IsNullOrWhiteSpace($info.ProductVersion)) {
+            $info.ProductVersion
+          } else {
+            $info.FileVersion
+          }
+
+          if ([string]::IsNullOrWhiteSpace($rawVersion)) {
+            throw "No ProductVersion or FileVersion found in $exePath"
+          }
+
+          # Strip optional build metadata (+...) and normalize commas/leading 'v' if needed
+          $cleanVersion = (($rawVersion -split '\+')[0] -replace ',\s*', '.').Trim().TrimStart('v')
+
+          Write-Host "Raw version: $rawVersion -> SignPath version: $cleanVersion"
+          "version=$cleanVersion" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+
       - name: Submit ColorCop.exe signing request
         if: github.ref_type == 'tag'
         uses: signpath/github-action-submit-signing-request@v3
@@ -100,6 +126,8 @@ jobs:
           github-artifact-id: ${{ steps.upload-unsigned-exe.outputs.artifact-id }}
           wait-for-completion: true
           output-artifact-directory: signed-exe
+          parameters: |
+            version: ${{ toJSON(steps.read-exe-version.outputs.version) }}
 
       - name: Replace unsigned ColorCop.exe
         if: github.ref_type == 'tag'
@@ -155,6 +183,8 @@ jobs:
           github-artifact-id: ${{ steps.upload-unsigned-installer.outputs.artifact-id }}
           wait-for-completion: true
           output-artifact-directory: signed
+          parameters: |
+            version: ${{ toJSON(steps.read-exe-version.outputs.version) }}
 
       - name: Replace unsigned installer with signed installer
         if: github.ref_type == 'tag'
