@@ -126,6 +126,8 @@ jobs:
 
           Write-Host "Signature verified:"
           Write-Host $sig.SignerCertificate.Subject
+          $ver = (Get-Item $out).VersionInfo.ProductVersion
+          Write-Host "Downloaded vc_redist.x86.exe version: $ver"
 
       - name: Build Installer
         uses: Minionguyjpro/Inno-Setup-Action@v1.3.0

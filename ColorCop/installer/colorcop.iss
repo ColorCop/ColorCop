@@ -20,6 +20,8 @@ SetupIconFile=..\Res\idr_main.ico
 Compression=lzma
 SolidCompression=yes
 VersionInfoVersion={#AppVersionStr}
+MinVersion=10.0
+CloseApplications=yes
 DisableDirPage=yes
 DisableProgramGroupPage=yes
 DisableReadyPage=yes
@@ -49,11 +51,12 @@ Name: "{group}\Website"; Filename: "{app}\ColorCop.url"
 Name: "{commondesktop}\Color Cop"; Filename: "{app}\ColorCop.exe"; Tasks: desktopicon
 
 [Run]
-; Install VC++ runtime if needed
+; Install VC++ runtime if missing or older than the v145 runtime floor
 Filename: "{tmp}\vc_redist.x86.exe"; \
     Parameters: "/install /quiet /norestart"; \
     StatusMsg: "Installing Microsoft Visual C++ Runtime..."; \
-    Check: NeedsVC2015Runtime
+    Flags: waituntilterminated; \
+    Check: NeedsVCRuntime
 
 Filename: "{app}\ColorCop.exe"; Description: "{cm:LaunchProgram,Color Cop}"; Flags: nowait postinstall skipifsilent
 
@@ -61,15 +64,52 @@ Filename: "{app}\ColorCop.exe"; Description: "{cm:LaunchProgram,Color Cop}"; Fla
 Type: files; Name: "{app}\ColorCop.url"
 
 [Code]
-function NeedsVC2015Runtime: Boolean;
-var
-  installed: Cardinal;
+const
+  VC_RUNTIME_X86_KEY = 'SOFTWARE\Microsoft\VisualStudio\14.0\VC\Runtimes\x86';
+  MIN_VC_MAJOR = 14;
+  MIN_VC_MINOR = 52;
+  MIN_VC_BLD = 37029;
+
+function IsVcRuntimeAtLeast(Major, Minor, Bld: Cardinal): Boolean;
 begin
-  // Microsoft’s official detection key for the 2015–2022 VC++ runtime
-  Result := not RegQueryDWordValue(
-    HKLM,
-    'SOFTWARE\Microsoft\VisualStudio\14.0\VC\Runtimes\x86',
-    'Installed',
-    installed
-  ) or (installed <> 1);
+  if Major <> MIN_VC_MAJOR then
+  begin
+    Result := Major > MIN_VC_MAJOR;
+    exit;
+  end;
+
+  if Minor <> MIN_VC_MINOR then
+  begin
+    Result := Minor > MIN_VC_MINOR;
+    exit;
+  end;
+
+  Result := Bld >= MIN_VC_BLD;
+end;
+
+function NeedsVCRuntime: Boolean;
+var
+  Installed, Major, Minor, Bld: Cardinal;
+begin
+  Installed := 0;
+  Major := 0;
+  Minor := 0;
+  Bld := 0;
+
+  // Microsoft's official detection key for the v14 (2015-2026) x86 VC++ runtime
+  if not RegQueryDWordValue(HKLM, VC_RUNTIME_X86_KEY, 'Installed', Installed) or (Installed <> 1) then
+  begin
+    Result := True;
+    exit;
+  end;
+
+  if not RegQueryDWordValue(HKLM, VC_RUNTIME_X86_KEY, 'Major', Major) or
+     not RegQueryDWordValue(HKLM, VC_RUNTIME_X86_KEY, 'Minor', Minor) or
+     not RegQueryDWordValue(HKLM, VC_RUNTIME_X86_KEY, 'Bld', Bld) then
+  begin
+    Result := True;
+    exit;
+  end;
+
+  Result := not IsVcRuntimeAtLeast(Major, Minor, Bld);
 end;
