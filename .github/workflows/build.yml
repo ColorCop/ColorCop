@@ -88,6 +88,17 @@ jobs:
           name: colorcop-exe-unsigned
           path: ColorCop/Release/ColorCop.exe
 
+      - name: Read ProductVersion from ColorCop.exe
+        id: read-exe-version
+        shell: pwsh
+        run: |
+          $version = (Get-Item "ColorCop\Release\ColorCop.exe").VersionInfo.ProductVersion
+          if ([string]::IsNullOrWhiteSpace($version)) {
+            throw "No ProductVersion found in ColorCop\Release\ColorCop.exe"
+          }
+          Write-Host "ProductVersion: $version"
+          "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+
       - name: Submit ColorCop.exe signing request
         if: github.ref_type == 'tag'
         uses: signpath/github-action-submit-signing-request@v3
@@ -100,6 +111,8 @@ jobs:
           github-artifact-id: ${{ steps.upload-unsigned-exe.outputs.artifact-id }}
           wait-for-completion: true
           output-artifact-directory: signed-exe
+          parameters: |
+            version: ${{ toJSON(steps.read-exe-version.outputs.version) }}
 
       - name: Replace unsigned ColorCop.exe
         if: github.ref_type == 'tag'
@@ -155,6 +168,8 @@ jobs:
           github-artifact-id: ${{ steps.upload-unsigned-installer.outputs.artifact-id }}
           wait-for-completion: true
           output-artifact-directory: signed
+          parameters: |
+            version: ${{ toJSON(steps.read-exe-version.outputs.version) }}
 
       - name: Replace unsigned installer with signed installer
         if: github.ref_type == 'tag'
