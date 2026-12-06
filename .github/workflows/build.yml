@@ -57,6 +57,43 @@ jobs:
       - name: Build using build.cmd
         run: ./build.cmd
 
+      - name: Generate dumpbin inspection report
+        if: success()
+        shell: pwsh
+        run: |
+          $exePath = "ColorCop\Release\ColorCop.exe"
+          $pdbPath = "ColorCop\Release\ColorCop.pdb"
+          if (-not (Test-Path $exePath)) {
+            throw "Executable not found at $exePath"
+          }
+
+          New-Item -ItemType Directory -Path "build-diagnostics" -Force | Out-Null
+          $reportPath = "build-diagnostics\colorcop-dumpbin.txt"
+
+          {
+            "=== DUMPBIN /HEADERS ==="
+            dumpbin /headers $exePath
+            "`n=== DUMPBIN /DEPENDENTS ==="
+            dumpbin /dependents $exePath
+            "`n=== DUMPBIN /LOADCONFIG ==="
+            dumpbin /loadconfig $exePath
+          } | Out-File -FilePath $reportPath -Encoding utf8
+
+          if (Test-Path $pdbPath) {
+            Copy-Item -Path $pdbPath -Destination "build-diagnostics\ColorCop.pdb" -Force
+          } else {
+            Write-Warning "PDB not found at $pdbPath"
+          }
+
+      - name: Upload PDB and dumpbin diagnostics
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: colorcop-diagnostics-${{ github.sha }}
+          path: build-diagnostics
+          if-no-files-found: warn
+          retention-days: 30
+
       - name: Install Coverage Tools
         run: choco install opencppcoverage -y
 
