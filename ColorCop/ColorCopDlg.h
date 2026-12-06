@@ -220,6 +220,7 @@ class CColorCopDlg : public CDialog {
     void FloatPrecisionDown();
     void GetScreenBitmap(CPoint point);
 
+    [[nodiscard]] CString BuildColorToolTip(COLORREF color) const;
     void StopCapture();
     void DisplayColor();
     void ParseHTML(CString inst);
@@ -242,6 +243,7 @@ class CColorCopDlg : public CDialog {
     void SetStatusBarText(LPCTSTR statusText);
     void GetHistoryColor(int Cindex);
     void AdvanceColorHistory();
+    void UpdateHistoryToolTips();
     HBITMAP CopyBitmap(HBITMAP hBitmapSrc);
     bool isWebsafeColor(int R, int G, int B);
     void SetStatusBarText(UINT strResource, int toggleVal);

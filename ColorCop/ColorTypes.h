@@ -22,4 +22,23 @@ constexpr COLORREF RGB(std::uint8_t r, std::uint8_t g, std::uint8_t b) noexcept 
            (static_cast<COLORREF>(b) << 16);
 }
 #endif
+
+#ifndef GetRValue
+constexpr std::uint8_t GetRValue(COLORREF color) noexcept {
+    return static_cast<std::uint8_t>(color & 0xFF);
+}
+#endif
+
+#ifndef GetGValue
+constexpr std::uint8_t GetGValue(COLORREF color) noexcept {
+    return static_cast<std::uint8_t>((color >> 8) & 0xFF);
+}
+#endif
+
+#ifndef GetBValue
+constexpr std::uint8_t GetBValue(COLORREF color) noexcept {
+    return static_cast<std::uint8_t>((color >> 16) & 0xFF);
+}
+#endif
+
 #endif
