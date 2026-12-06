@@ -18,6 +18,7 @@
 #include "ColorHistory.h"
 #include "ColorConversions.h"
 #include "WebSafe.h"
+#include "ColorNames.h"
 
 // Windows SDK headers (explicit APIs used in this file)
 #include <commctrl.h>
@@ -880,9 +881,19 @@ void CColorCopDlg::OnconvertRGB() {
     m_HSV_H = hsv.h;
     m_HSV_S = hsv.s;
     m_HSV_V = hsv.v;
+
+    const auto colorName =
+        FindNearestColorName(
+            RGB(m_Reddec, m_Greendec, m_Bluedec));
+
     CString hsvTip;
-    hsvTip.Format(_T("H: %.0f\xB0\nS: %.0f%%\nV: %.0f%%"),
-                  m_HSV_H, m_HSV_S, m_HSV_V);
+
+    hsvTip.Format(
+        _T("Color: %hs\nH: %.0f\xB0\nS: %.0f%%\nV: %.0f%%"),
+        colorName.data(),
+        m_HSV_H,
+        m_HSV_S,
+        m_HSV_V);
 
     // defensive: if the color preview control exists, update its tooltip with the new HSV values
     if (m_ColorPreview.GetSafeHwnd()) {
@@ -3494,12 +3505,12 @@ HBRUSH CColorCopDlg::OnCtlColor(CDC* pDC, CWnd* pWnd, UINT nCtlColor) {
     case CTLCOLOR_STATIC:
         pDC->SetBkColor(kDarkBackground);
         pDC->SetTextColor(m_clrText);
-        return (HBRUSH)m_brDarkMode.GetSafeHandle();
+        return (HBRUSH) m_brDarkMode.GetSafeHandle();
 
     case CTLCOLOR_EDIT:
         pDC->SetBkColor(kDarkEdit);
         pDC->SetTextColor(m_clrText);
-        return (HBRUSH)m_brDarkEdit.GetSafeHandle();
+        return (HBRUSH) m_brDarkEdit.GetSafeHandle();
     }
 
     return CDialog::OnCtlColor(pDC, pWnd, nCtlColor);
