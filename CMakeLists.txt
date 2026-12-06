@@ -9,6 +9,7 @@ add_executable(ColorCopTests
     ColorCopTests/SamplingBoundsTests.cpp
     ColorCopTests/ColorConversionTests.cpp
     ColorCopTests/ColorHistoryTests.cpp
+    ColorCopTests/ColorNamesTests.cpp
 )
 
 target_compile_features(ColorCopTests PRIVATE cxx_std_23)

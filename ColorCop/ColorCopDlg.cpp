@@ -18,6 +18,7 @@
 #include "ColorHistory.h"
 #include "ColorConversions.h"
 #include "WebSafe.h"
+#include "ColorNames.h"
 
 // Windows SDK headers (explicit APIs used in this file)
 #include <commctrl.h>
@@ -285,6 +286,13 @@ BOOL CColorCopDlg::OnInitDialog() {
         m_ToolTip.AddTool(&m_ColorPick, IDS_CUSTOM_COLOR);
         m_ToolTip.AddTool(this, _T(""), &buttonrect, 1);
         m_ToolTip.AddTool(this, _T(""), &colorpalrect, 2);
+        m_ToolTip.AddTool(this, _T(""), &Q1rect, 3);
+        m_ToolTip.AddTool(this, _T(""), &Q2rect, 4);
+        m_ToolTip.AddTool(this, _T(""), &Q3rect, 5);
+        m_ToolTip.AddTool(this, _T(""), &Q4rect, 6);
+        m_ToolTip.AddTool(this, _T(""), &Q5rect, 7);
+        m_ToolTip.AddTool(this, _T(""), &Q6rect, 8);
+        m_ToolTip.AddTool(this, _T(""), &Q7rect, 9);
 
         m_ToolTip.SetDelayTime(TTDT_INITIAL, 200);
         m_ToolTip.Activate(TRUE);
@@ -359,6 +367,8 @@ BOOL CColorCopDlg::OnInitDialog() {
     OnconvertRGB();
     CalcColorPal();
     OnCopytoclip();
+
+    UpdateHistoryToolTips();
 
     // set focus on the eyedropper so there is no cursor
     m_EyeLoc.SetFocus();
@@ -834,6 +844,29 @@ void CColorCopDlg::RecalcZoom() {
     InvalidateRect(&buttonrect, FALSE);
 }
 
+CString CColorCopDlg::BuildColorToolTip(COLORREF color) const {
+    const auto hsv = RGBToHSV(
+        GetRValue(color),
+        GetGValue(color),
+        GetBValue(color));
+
+    const auto colorName =
+        FindNearestColorName(color);
+
+    CString tip;
+    tip.Format(
+        _T("Nearest Color: %hs\r\n")
+        _T("H: %.0f\xB0\r\n")
+        _T("S: %.0f%%\r\n")
+        _T("V: %.0f%%"),
+        colorName.data(),
+        hsv.h,
+        hsv.s,
+        hsv.v);
+
+    return tip;
+}
+
 void CColorCopDlg::OnconvertRGB() {
     TestForWebsafe();  // before conversion
 
@@ -880,13 +913,14 @@ void CColorCopDlg::OnconvertRGB() {
     m_HSV_H = hsv.h;
     m_HSV_S = hsv.s;
     m_HSV_V = hsv.v;
-    CString hsvTip;
-    hsvTip.Format(_T("H: %.0f\xB0\nS: %.0f%%\nV: %.0f%%"),
-                  m_HSV_H, m_HSV_S, m_HSV_V);
 
     // defensive: if the color preview control exists, update its tooltip with the new HSV values
     if (m_ColorPreview.GetSafeHwnd()) {
-        m_ToolTip.UpdateTipText(hsvTip, this, 1);
+        m_ToolTip.UpdateTipText(
+            BuildColorToolTip(
+                RGB(m_Reddec, m_Greendec, m_Bluedec)),
+            this,
+            1);
     }
 
     // Only apply uppercase formatting when NOT in Visual C++ hex mode.
@@ -1832,6 +1866,17 @@ void CColorCopDlg::AdvanceColorHistory() {
     PushColorHistory(
         ColorHistory,
         RGB(m_Reddec, m_Greendec, m_Bluedec));
+
+    UpdateHistoryToolTips();
+}
+
+void CColorCopDlg::UpdateHistoryToolTips() {
+    for (size_t i = 0; i < std::size(ColorHistory); ++i) {
+        m_ToolTip.UpdateTipText(
+            BuildColorToolTip(ColorHistory[i]),
+            this,
+            static_cast<UINT>(i + 3));
+    }
 }
 
 void CColorCopDlg::FloatPrecisionUp() {
@@ -3494,12 +3539,12 @@ HBRUSH CColorCopDlg::OnCtlColor(CDC* pDC, CWnd* pWnd, UINT nCtlColor) {
     case CTLCOLOR_STATIC:
         pDC->SetBkColor(kDarkBackground);
         pDC->SetTextColor(m_clrText);
-        return (HBRUSH)m_brDarkMode.GetSafeHandle();
+        return (HBRUSH) m_brDarkMode.GetSafeHandle();
 
     case CTLCOLOR_EDIT:
         pDC->SetBkColor(kDarkEdit);
         pDC->SetTextColor(m_clrText);
-        return (HBRUSH)m_brDarkEdit.GetSafeHandle();
+        return (HBRUSH) m_brDarkEdit.GetSafeHandle();
     }
 
     return CDialog::OnCtlColor(pDC, pWnd, nCtlColor);
