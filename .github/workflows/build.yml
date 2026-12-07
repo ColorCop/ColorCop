@@ -104,6 +104,11 @@ jobs:
           Write-Host "ProductVersion: $version"
           "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
 
+      - name: Show EXE signing version
+        if: env.RUN_RELEASE_PIPELINE == 'true'
+        run: |
+          echo "Version=${{ steps.read-exe-version.outputs.version }}"
+
       - name: Submit ColorCop.exe signing request
         if: env.RUN_RELEASE_PIPELINE == 'true'
         uses: signpath/github-action-submit-signing-request@v3
