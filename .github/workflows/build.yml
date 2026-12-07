@@ -117,7 +117,7 @@ jobs:
           wait-for-completion: true
           output-artifact-directory: signed-exe
           parameters: |
-            version: ${{ toJSON(steps.read-exe-version.outputs.version) }}
+            version: ${{ steps.read-exe-version.outputs.version }}
 
       - name: Replace unsigned ColorCop.exe
         if: env.RUN_RELEASE_PIPELINE == 'true'
@@ -182,7 +182,7 @@ jobs:
           wait-for-completion: true
           output-artifact-directory: signed
           parameters: |
-            version: ${{ toJSON(steps.read-exe-version.outputs.version) }}
+            version: ${{ steps.read-exe-version.outputs.version }}
 
       - name: Replace unsigned installer with signed installer
         if: env.RUN_RELEASE_PIPELINE == 'true'
