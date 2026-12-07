@@ -88,7 +88,7 @@ jobs:
           name: colorcop-exe-unsigned
           path: ColorCop/Release/ColorCop.exe
 
-      - name: Read version from unsigned ColorCop.exe
+      - name: Extract version from unsigned ColorCop.exe
         id: read-exe-version
         shell: pwsh
         run: |
@@ -107,12 +107,8 @@ jobs:
           if ([string]::IsNullOrWhiteSpace($rawVersion)) {
             throw "No ProductVersion or FileVersion found in $exePath"
           }
-
-          # Strip optional build metadata (+...) and normalize commas/leading 'v' if needed
-          $cleanVersion = (($rawVersion -split '\+')[0] -replace ',\s*', '.').Trim().TrimStart('v')
-
-          Write-Host "Raw version: $rawVersion -> SignPath version: $cleanVersion"
-          "version=$cleanVersion" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          Write-Host "Raw version: $rawVersion"
+          "version=$rawVersion" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
 
       - name: Submit ColorCop.exe signing request
         if: github.ref_type == 'tag'
