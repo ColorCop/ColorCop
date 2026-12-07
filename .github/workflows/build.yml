@@ -1,5 +1,14 @@
 name: Build
 
+run-name: >-
+  ${{
+    github.ref_type == 'tag'
+      && format('Release {0}', github.ref_name)
+      || (github.event_name == 'workflow_dispatch' && inputs.release_test
+          && 'Validate Release Pipeline')
+      || 'Build'
+  }}
+
 on:
   push:
     branches:
@@ -7,7 +16,13 @@ on:
     tags:
       - 'v*'
   pull_request:
+
   workflow_dispatch:
+    inputs:
+      release_test:
+        description: 'Exercise release pipeline'
+        type: boolean
+        default: false
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -17,6 +32,10 @@ jobs:
   build:
 
     runs-on: windows-2025
+
+    env:
+      PUBLISH_RELEASE: ${{ github.ref_type == 'tag' }}
+      RUN_RELEASE_PIPELINE: ${{ github.ref_type == 'tag' || (github.event_name == 'workflow_dispatch' && inputs.release_test) }}
 
     permissions:
       contents: write
@@ -39,20 +58,6 @@ jobs:
 
       - name: Install dependencies
         run: vcpkg install --triplet x86-windows --x-install-root=vcpkg_installed
-
-      - name: Search for manual-link and Catch2 libraries on disk
-        shell: pwsh
-        run: |
-          if (Test-Path "vcpkg_installed") {
-            Get-ChildItem -Path "vcpkg_installed" -Recurse -Filter "*Catch2*" -ErrorAction SilentlyContinue |
-              Select-Object FullName, Length |
-              Format-Table -AutoSize
-            Get-ChildItem -Path "vcpkg_installed" -Recurse -Directory -Filter "manual-link" -ErrorAction SilentlyContinue |
-              Select-Object FullName |
-              Format-Table -AutoSize
-          } else {
-            Write-Output "vcpkg_installed directory not found."
-          }
 
       - name: Build using build.cmd
         run: ./build.cmd
@@ -81,7 +86,7 @@ jobs:
           path: coverage.xml
 
       - name: Upload unsigned ColorCop.exe
-        if: github.ref_type == 'tag'
+        if: env.RUN_RELEASE_PIPELINE == 'true'
         id: upload-unsigned-exe
         uses: actions/upload-artifact@v7
         with:
@@ -99,8 +104,13 @@ jobs:
           Write-Host "ProductVersion: $version"
           "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
 
+      - name: Show EXE signing version
+        if: env.RUN_RELEASE_PIPELINE == 'true'
+        run: |
+          echo "Version=${{ steps.read-exe-version.outputs.version }}"
+
       - name: Submit ColorCop.exe signing request
-        if: github.ref_type == 'tag'
+        if: env.RUN_RELEASE_PIPELINE == 'true'
         uses: signpath/github-action-submit-signing-request@v3
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
@@ -115,7 +125,7 @@ jobs:
             version: ${{ toJSON(steps.read-exe-version.outputs.version) }}
 
       - name: Replace unsigned ColorCop.exe
-        if: github.ref_type == 'tag'
+        if: env.RUN_RELEASE_PIPELINE == 'true'
         shell: pwsh
         run: |
           Copy-Item `
@@ -149,15 +159,23 @@ jobs:
           options: /O+
 
       - name: Upload unsigned installer
-        if: github.ref_type == 'tag'
+        if: env.RUN_RELEASE_PIPELINE == 'true'
         id: upload-unsigned-installer
         uses: actions/upload-artifact@v7
         with:
           name: colorcop-installer-unsigned
           path: ColorCop/output/colorcop-setup.exe
 
+      - name: Show installer version
+        shell: pwsh
+        run: |
+          $exe = "ColorCop\output\colorcop-setup.exe"
+
+          Write-Host "ProductVersion: $((Get-Item $exe).VersionInfo.ProductVersion)"
+          Write-Host "FileVersion:    $((Get-Item $exe).VersionInfo.FileVersion)"
+
       - name: Submit SignPath test signing request
-        if: github.ref_type == 'tag'
+        if: env.RUN_RELEASE_PIPELINE == 'true'
         uses: signpath/github-action-submit-signing-request@v3
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
@@ -172,7 +190,7 @@ jobs:
             version: ${{ toJSON(steps.read-exe-version.outputs.version) }}
 
       - name: Replace unsigned installer with signed installer
-        if: github.ref_type == 'tag'
+        if: env.RUN_RELEASE_PIPELINE == 'true'
         shell: pwsh
         run: |
           Copy-Item `
@@ -203,7 +221,7 @@ jobs:
           Compress-Archive -Path "*" -DestinationPath "../colorcop.zip" -Force
 
       - name: Attest Release Artifacts
-        if: github.ref_type == 'tag'
+        if: env.RUN_RELEASE_PIPELINE == 'true'
         uses: actions/attest@v4
         with:
           subject-path: |
@@ -219,7 +237,8 @@ jobs:
 
       - name: Release to GitHub Releases
         uses: softprops/action-gh-release@v3
-        if: github.ref_type == 'tag'
+        # Skip when running release_test validation.
+        if: env.PUBLISH_RELEASE == 'true'
         with:
           body: |
             ## ColorCop Release
