@@ -88,27 +88,16 @@ jobs:
           name: colorcop-exe-unsigned
           path: ColorCop/Release/ColorCop.exe
 
-      - name: Extract version from unsigned ColorCop.exe
+      - name: Read ProductVersion from ColorCop.exe
         id: read-exe-version
         shell: pwsh
         run: |
-          $exePath = "ColorCop\Release\ColorCop.exe"
-          if (-not (Test-Path $exePath)) {
-            throw "Binary not found at $exePath"
+          $version = (Get-Item "ColorCop\Release\ColorCop.exe").VersionInfo.ProductVersion
+          if ([string]::IsNullOrWhiteSpace($version)) {
+            throw "No ProductVersion found in ColorCop\Release\ColorCop.exe"
           }
-
-          $info = (Get-Item $exePath).VersionInfo
-          $rawVersion = if (-not [string]::IsNullOrWhiteSpace($info.ProductVersion)) {
-            $info.ProductVersion
-          } else {
-            $info.FileVersion
-          }
-
-          if ([string]::IsNullOrWhiteSpace($rawVersion)) {
-            throw "No ProductVersion or FileVersion found in $exePath"
-          }
-          Write-Host "Raw version: $rawVersion"
-          "version=$rawVersion" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          Write-Host "ProductVersion: $version"
+          "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
 
       - name: Submit ColorCop.exe signing request
         if: github.ref_type == 'tag'
