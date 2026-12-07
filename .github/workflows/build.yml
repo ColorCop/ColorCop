@@ -164,7 +164,7 @@ jobs:
       - name: Show installer version
         shell: pwsh
         run: |
-          $exe = "build\installer\colorcop-setup.exe"
+          $exe = "ColorCop\output\colorcop-setup.exe"
 
           Write-Host "ProductVersion: $((Get-Item $exe).VersionInfo.ProductVersion)"
           Write-Host "FileVersion:    $((Get-Item $exe).VersionInfo.FileVersion)"
