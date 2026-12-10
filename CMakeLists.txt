@@ -5,11 +5,12 @@ project(ColorCopTests LANGUAGES CXX)
 find_package(Catch2 3 CONFIG REQUIRED)
 
 add_executable(ColorCopTests
-    ColorCopTests/WebSafeTests.cpp
-    ColorCopTests/SamplingBoundsTests.cpp
     ColorCopTests/ColorConversionTests.cpp
     ColorCopTests/ColorHistoryTests.cpp
     ColorCopTests/ColorNamesTests.cpp
+    ColorCopTests/CssHexTests.cpp
+    ColorCopTests/SamplingBoundsTests.cpp
+    ColorCopTests/WebSafeTests.cpp
 )
 
 target_compile_features(ColorCopTests PRIVATE cxx_std_23)
