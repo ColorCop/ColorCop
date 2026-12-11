@@ -133,6 +133,23 @@ jobs:
             -Destination "ColorCop\Release\ColorCop.exe" `
             -Force
 
+      - name: Verify ColorCop.exe signature
+        if: env.RUN_RELEASE_PIPELINE == 'true'
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $sig = Get-AuthenticodeSignature "ColorCop\Release\ColorCop.exe"
+
+          Write-Host "Status: $($sig.Status)"
+          Write-Host "Message: $($sig.StatusMessage)"
+          Write-Host "Signer: $($sig.SignerCertificate.Subject)"
+          Write-Host "Issuer: $($sig.SignerCertificate.Issuer)"
+          Write-Host "Thumbprint: $($sig.SignerCertificate.Thumbprint)"
+
+          if ($sig.Status -ne 'Valid') {
+            throw "Invalid ColorCop.exe signature: $($sig.Status)"
+          }
+
       - name: Download VC++ Redistributable
         shell: pwsh
         run: |
@@ -197,6 +214,23 @@ jobs:
             -Path "signed\colorcop-setup.exe" `
             -Destination "ColorCop\output\colorcop-setup.exe" `
             -Force
+
+      - name: Verify installer signature
+        if: env.RUN_RELEASE_PIPELINE == 'true'
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $sig = Get-AuthenticodeSignature "ColorCop\output\colorcop-setup.exe"
+
+          Write-Host "Status: $($sig.Status)"
+          Write-Host "Message: $($sig.StatusMessage)"
+          Write-Host "Signer: $($sig.SignerCertificate.Subject)"
+          Write-Host "Issuer: $($sig.SignerCertificate.Issuer)"
+          Write-Host "Thumbprint: $($sig.SignerCertificate.Thumbprint)"
+
+          if ($sig.Status -ne 'Valid') {
+            throw "Invalid installer signature: $($sig.Status)"
+          }
 
       - name: Upload Installer Artifact
         uses: actions/upload-artifact@v7
