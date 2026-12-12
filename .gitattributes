@@ -4,7 +4,7 @@
 # Exclude Visual Studio metadata and build scripts from language stats
 *.vcxproj       linguist-generated
 *.filters       linguist-generated
-*.sln           linguist-generated
+*.slnx          linguist-generated
 
 # Exclude Windows resource files from language stats
 *.rc            linguist-generated

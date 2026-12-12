@@ -22,7 +22,7 @@ cd ColorCop
 
 ### Build
 
-Open `ColorCop.sln` and build:
+Open `ColorCop.slnx` and build:
 
 - `Debug | Win32`
 - `Release | Win32`
