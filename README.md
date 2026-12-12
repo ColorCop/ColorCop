@@ -36,7 +36,7 @@ cd ColorCop
 
 ### Build in Visual Studio
 
-1. Open `ColorCop.sln`
+1. Open `ColorCop.slnx`
 2. Select one of:
    - `Debug | Win32`
    - `Release | Win32`

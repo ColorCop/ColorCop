@@ -1,0 +1,7 @@
+﻿<Solution>
+  <Configurations>
+    <Platform Name="Win32" />
+  </Configurations>
+  <Project Path="ColorCop/ColorCop.vcxproj" Id="1786EBED-8856-4392-AD04-CFC32D438A4A" />
+  <Project Path="ColorCopTests/ColorCopTests.vcxproj" Id="E7719099-9F86-43FF-B8AE-1C757146271A" />
+</Solution>

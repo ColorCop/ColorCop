@@ -74,7 +74,7 @@ echo Using MSBuild: %MSBUILD_EXE%
 REM ================================
 REM  BUILD
 REM ================================
-"%MSBUILD_EXE%" ColorCop.sln ^
+"%MSBUILD_EXE%" ColorCop.slnx ^
     /t:Rebuild ^
     /p:Configuration=Release ^
     /p:Platform=Win32 ^
