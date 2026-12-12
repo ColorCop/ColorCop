@@ -1,14 +1,12 @@
 name: Build
-
 run-name: >-
   ${{
     github.ref_type == 'tag'
-      && format('Release {0}', github.ref_name)
-      || (github.event_name == 'workflow_dispatch' && inputs.release_test
-          && 'Validate Release Pipeline')
-      || 'Build'
+    && format('Release {0}', github.ref_name)
+    || (github.event_name == 'workflow_dispatch' && inputs.release_test
+    && 'Validate Release Pipeline')
+    || 'Build'
   }}
-
 on:
   push:
     branches:
@@ -16,32 +14,21 @@ on:
     tags:
       - 'v*'
   pull_request:
-
   workflow_dispatch:
     inputs:
       release_test:
         description: 'Exercise release pipeline'
         type: boolean
         default: false
-
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
-
 jobs:
   build:
-
     runs-on: windows-2025
-
-    env:
-      PUBLISH_RELEASE: ${{ github.ref_type == 'tag' }}
-      RUN_RELEASE_PIPELINE: ${{ github.ref_type == 'tag' || (github.event_name == 'workflow_dispatch' && inputs.release_test) }}
-
-    permissions:
-      contents: write
-      id-token: write      # Required for Sigstore signing
-      attestations: write  # Required to publish attestations
-
+    outputs:
+      version: ${{ steps.read-exe-version.outputs.version }}
+      exe_artifact_id: ${{ steps.upload-unsigned-exe.outputs.artifact-id }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -49,50 +36,34 @@ jobs:
           # Fetch full history and all tags so build.cmd can run `git describe`
           fetch-depth: 0
           fetch-tags: true
-
       - name: Add MSBuild to PATH
         uses: microsoft/setup-msbuild@v3
-
       - name: Setup vcpkg
         uses: lukka/run-vcpkg@v11
-
       - name: Install dependencies
         run: vcpkg install --triplet x86-windows --x-install-root=vcpkg_installed
-
       - name: Build using build.cmd
         run: ./build.cmd
-
       - name: Install Coverage Tools
         run: choco install opencppcoverage -y
-
       - name: Run Tests with Coverage
         shell: cmd
         run: |
           "C:\Program Files\OpenCppCoverage\OpenCppCoverage.exe" ^
-            --export_type=cobertura:coverage.xml ^
-            --excluded_sources=vcpkg ^
-            --excluded_sources=vcpkg_installed ^
-            --excluded_sources="Program Files" ^
-            --excluded_sources="Program Files (x86)" ^
-            -- ^
-            ColorCopTests\Release\ColorCopTests.exe ^
-            --reporter console
-
+          --export_type=cobertura:coverage.xml ^
+          --excluded_sources=vcpkg ^
+          --excluded_sources=vcpkg_installed ^
+          --excluded_sources="Program Files" ^
+          --excluded_sources="Program Files (x86)" ^
+          -- ^
+          ColorCopTests\Release\ColorCopTests.exe ^
+          --reporter console
       - name: Upload Coverage Report
         if: always()
         uses: actions/upload-artifact@v7
         with:
           name: coverage
           path: coverage.xml
-
-      - name: Upload unsigned ColorCop.exe
-        if: env.RUN_RELEASE_PIPELINE == 'true'
-        id: upload-unsigned-exe
-        uses: actions/upload-artifact@v7
-        with:
-          name: colorcop-exe-unsigned
-          path: ColorCop/Release/ColorCop.exe
-
       - name: Read ProductVersion from ColorCop.exe
         id: read-exe-version
         shell: pwsh
@@ -103,14 +74,89 @@ jobs:
           }
           Write-Host "ProductVersion: $version"
           "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
-
-      - name: Show EXE signing version
-        if: env.RUN_RELEASE_PIPELINE == 'true'
+      - name: Download VC++ Redistributable
+        if: github.ref_type != 'tag' && !(github.event_name == 'workflow_dispatch' && inputs.release_test)
+        shell: pwsh
         run: |
-          echo "Version=${{ steps.read-exe-version.outputs.version }}"
+          $url = "https://aka.ms/vc14/vc_redist.x86.exe"
+          $out = "ColorCop/installer/vc_redist.x86.exe"
+          Invoke-WebRequest -Uri $url -OutFile $out
+          $sig = Get-AuthenticodeSignature $out
+          if ($sig.Status -ne 'Valid') {
+            throw "Invalid code signature on vc_redist.x86.exe"
+          }
+          Write-Host "Signature verified:"
+          Write-Host $sig.SignerCertificate.Subject
+          $ver = (Get-Item $out).VersionInfo.ProductVersion
+          Write-Host "Downloaded vc_redist.x86.exe version: $ver"
+      - name: Build Installer
+        if: github.ref_type != 'tag' && !(github.event_name == 'workflow_dispatch' && inputs.release_test)
+        uses: Minionguyjpro/Inno-Setup-Action@v1.3.0
+        with:
+          path: ColorCop\installer\colorcop.iss
+          options: /O+
+      - name: Show installer version
+        if: github.ref_type != 'tag' && !(github.event_name == 'workflow_dispatch' && inputs.release_test)
+        shell: pwsh
+        run: |
+          $exe = "ColorCop\output\colorcop-setup.exe"
+          Write-Host "ProductVersion: $((Get-Item $exe).VersionInfo.ProductVersion)"
+          Write-Host "FileVersion: $((Get-Item $exe).VersionInfo.FileVersion)"
+      - name: Upload unsigned ColorCop.exe
+        if: github.ref_type == 'tag' || (github.event_name == 'workflow_dispatch' && inputs.release_test)
+        id: upload-unsigned-exe
+        uses: actions/upload-artifact@v7
+        with:
+          name: colorcop-exe-unsigned
+          path: ColorCop/Release/ColorCop.exe
+          if-no-files-found: error
+      - name: Upload Installer Artifact
+        if: github.ref_type != 'tag' && !(github.event_name == 'workflow_dispatch' && inputs.release_test)
+        uses: actions/upload-artifact@v7
+        with:
+          name: installers
+          path: ColorCop/output
+          retention-days: 30
+      - name: Create Flat Zip Archive
+        if: github.ref_type != 'tag' && !(github.event_name == 'workflow_dispatch' && inputs.release_test)
+        shell: pwsh
+        run: |
+          Remove-Item -Path "Release-standalone" -Recurse -Force -ErrorAction SilentlyContinue
+          New-Item -ItemType Directory -Path "Release-standalone"
+          Copy-Item -Path "ColorCop\Release\*.exe" -Destination "Release-standalone"
+          Copy-Item -Path "ColorCop\ReadMe.txt" -Destination "Release-standalone"
+          Copy-Item -Path "LICENSE.txt" -Destination "Release-standalone"
+          Copy-Item -Path "ColorCop\packaging\*.chm" -Destination "Release-standalone"
+          Set-Location "Release-standalone"
+          Compress-Archive -Path "*" -DestinationPath "../colorcop.zip" -Force
+      - name: Upload Zip Artifact
+        if: github.ref_type != 'tag' && !(github.event_name == 'workflow_dispatch' && inputs.release_test)
+        uses: actions/upload-artifact@v7
+        with:
+          name: colorcop-zip
+          path: colorcop.zip
+          retention-days: 30
 
+  sign:
+    needs: build
+    if: github.ref_type == 'tag' || (github.event_name == 'workflow_dispatch' && inputs.release_test)
+    runs-on: windows-2025
+    permissions:
+      contents: write
+      id-token: write # Required for attestations
+      attestations: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Download unsigned ColorCop.exe
+        uses: actions/download-artifact@v8
+        with:
+          name: colorcop-exe-unsigned
+          path: ColorCop/Release
+      - name: Show EXE signing version
+        run: echo "Version=${{ needs.build.outputs.version }}"
       - name: Submit ColorCop.exe signing request
-        if: env.RUN_RELEASE_PIPELINE == 'true'
+        id: sign-exe
         uses: signpath/github-action-submit-signing-request@v3
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
@@ -118,81 +164,61 @@ jobs:
           project-slug: ColorCop
           artifact-configuration-slug: colorcop-exe
           signing-policy-slug: test-signing
-          github-artifact-id: ${{ steps.upload-unsigned-exe.outputs.artifact-id }}
+          github-artifact-id: ${{ needs.build.outputs.exe_artifact_id }}
           wait-for-completion: true
           output-artifact-directory: signed-exe
           parameters: |
-            version: ${{ toJSON(steps.read-exe-version.outputs.version) }}
-
+            version: ${{ toJSON(needs.build.outputs.version) }}
       - name: Replace unsigned ColorCop.exe
-        if: env.RUN_RELEASE_PIPELINE == 'true'
         shell: pwsh
         run: |
-          Copy-Item `
-            -Path "signed-exe\ColorCop.exe" `
-            -Destination "ColorCop\Release\ColorCop.exe" `
-            -Force
-
+          Copy-Item -Path "signed-exe\ColorCop.exe" -Destination "ColorCop\Release\ColorCop.exe" -Force
       - name: Verify ColorCop.exe signature
-        if: env.RUN_RELEASE_PIPELINE == 'true'
         continue-on-error: true
         shell: pwsh
         run: |
           $sig = Get-AuthenticodeSignature "ColorCop\Release\ColorCop.exe"
-
           Write-Host "Status: $($sig.Status)"
           Write-Host "Message: $($sig.StatusMessage)"
           Write-Host "Signer: $($sig.SignerCertificate.Subject)"
           Write-Host "Issuer: $($sig.SignerCertificate.Issuer)"
           Write-Host "Thumbprint: $($sig.SignerCertificate.Thumbprint)"
-
           if ($sig.Status -ne 'Valid') {
             throw "Invalid ColorCop.exe signature: $($sig.Status)"
           }
-
       - name: Download VC++ Redistributable
         shell: pwsh
         run: |
           $url = "https://aka.ms/vc14/vc_redist.x86.exe"
           $out = "ColorCop/installer/vc_redist.x86.exe"
-
           Invoke-WebRequest -Uri $url -OutFile $out
-
           $sig = Get-AuthenticodeSignature $out
-
           if ($sig.Status -ne 'Valid') {
             throw "Invalid code signature on vc_redist.x86.exe"
           }
-
           Write-Host "Signature verified:"
           Write-Host $sig.SignerCertificate.Subject
           $ver = (Get-Item $out).VersionInfo.ProductVersion
           Write-Host "Downloaded vc_redist.x86.exe version: $ver"
-
       - name: Build Installer
         uses: Minionguyjpro/Inno-Setup-Action@v1.3.0
         with:
           path: ColorCop\installer\colorcop.iss
           options: /O+
-
+      - name: Show installer version
+        shell: pwsh
+        run: |
+          $exe = "ColorCop\output\colorcop-setup.exe"
+          Write-Host "ProductVersion: $((Get-Item $exe).VersionInfo.ProductVersion)"
+          Write-Host "FileVersion: $((Get-Item $exe).VersionInfo.FileVersion)"
       - name: Upload unsigned installer
-        if: env.RUN_RELEASE_PIPELINE == 'true'
         id: upload-unsigned-installer
         uses: actions/upload-artifact@v7
         with:
           name: colorcop-installer-unsigned
           path: ColorCop/output/colorcop-setup.exe
-
-      - name: Show installer version
-        shell: pwsh
-        run: |
-          $exe = "ColorCop\output\colorcop-setup.exe"
-
-          Write-Host "ProductVersion: $((Get-Item $exe).VersionInfo.ProductVersion)"
-          Write-Host "FileVersion:    $((Get-Item $exe).VersionInfo.FileVersion)"
-
+          if-no-files-found: error
       - name: Submit SignPath test signing request
-        if: env.RUN_RELEASE_PIPELINE == 'true'
         uses: signpath/github-action-submit-signing-request@v3
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
@@ -204,85 +230,63 @@ jobs:
           wait-for-completion: true
           output-artifact-directory: signed
           parameters: |
-            version: ${{ toJSON(steps.read-exe-version.outputs.version) }}
-
+            version: ${{ toJSON(needs.build.outputs.version) }}
       - name: Replace unsigned installer with signed installer
-        if: env.RUN_RELEASE_PIPELINE == 'true'
         shell: pwsh
         run: |
-          Copy-Item `
-            -Path "signed\colorcop-setup.exe" `
-            -Destination "ColorCop\output\colorcop-setup.exe" `
-            -Force
-
+          Copy-Item -Path "signed\colorcop-setup.exe" -Destination "ColorCop\output\colorcop-setup.exe" -Force
       - name: Verify installer signature
-        if: env.RUN_RELEASE_PIPELINE == 'true'
         continue-on-error: true
         shell: pwsh
         run: |
           $sig = Get-AuthenticodeSignature "ColorCop\output\colorcop-setup.exe"
-
           Write-Host "Status: $($sig.Status)"
           Write-Host "Message: $($sig.StatusMessage)"
           Write-Host "Signer: $($sig.SignerCertificate.Subject)"
           Write-Host "Issuer: $($sig.SignerCertificate.Issuer)"
           Write-Host "Thumbprint: $($sig.SignerCertificate.Thumbprint)"
-
           if ($sig.Status -ne 'Valid') {
             throw "Invalid installer signature: $($sig.Status)"
           }
-
       - name: Upload Installer Artifact
         uses: actions/upload-artifact@v7
         with:
           name: installers
-          path: .\ColorCop\output
+          path: ColorCop/output
           retention-days: 30
-
       - name: Create Flat Zip Archive
+        shell: pwsh
         run: |
           Remove-Item -Path "Release-standalone" -Recurse -Force -ErrorAction SilentlyContinue
-
           New-Item -ItemType Directory -Path "Release-standalone"
-
           Copy-Item -Path "ColorCop\Release\*.exe" -Destination "Release-standalone"
           Copy-Item -Path "ColorCop\ReadMe.txt" -Destination "Release-standalone"
           Copy-Item -Path "LICENSE.txt" -Destination "Release-standalone"
           Copy-Item -Path "ColorCop\packaging\*.chm" -Destination "Release-standalone"
-
           Set-Location "Release-standalone"
-
           Compress-Archive -Path "*" -DestinationPath "../colorcop.zip" -Force
-
       - name: Attest Release Artifacts
-        if: env.RUN_RELEASE_PIPELINE == 'true'
         uses: actions/attest@v4
         with:
           subject-path: |
             colorcop.zip
             ColorCop/output/colorcop-setup.exe
-
       - name: Upload Zip Artifact
         uses: actions/upload-artifact@v7
         with:
           name: colorcop-zip
           path: colorcop.zip
           retention-days: 30
-
       - name: Release to GitHub Releases
         uses: softprops/action-gh-release@v3
-        # Skip when running release_test validation.
-        if: env.PUBLISH_RELEASE == 'true'
+        if: github.ref_type == 'tag'
         with:
           body: |
             ## ColorCop Release
-
             This release was generated automatically from tag `${{ github.ref_name }}`.
             The changelog and commit summary appear below.
-
             ### Verify Release Integrity
-            You can verify that these binaries were built directly from this repository using the [GitHub CLI](https://github.com):
-
+            You can verify that these binaries were built directly from this repository using the GitHub CLI:
             ```sh
             gh attestation verify colorcop-setup.exe --owner ${{ github.repository_owner }}
             gh attestation verify colorcop.zip --owner ${{ github.repository_owner }}
