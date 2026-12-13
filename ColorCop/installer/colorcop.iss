@@ -68,7 +68,7 @@ const
   VC_RUNTIME_X86_KEY = 'SOFTWARE\Microsoft\VisualStudio\14.0\VC\Runtimes\x86';
   MIN_VC_MAJOR = 14;
   MIN_VC_MINOR = 52;
-  MIN_VC_BLD = 37029;
+  MIN_VC_BLD = 37025;
 
 function IsVcRuntimeAtLeast(Major, Minor, Bld: Cardinal): Boolean;
 begin
