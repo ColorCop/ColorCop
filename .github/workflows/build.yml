@@ -50,14 +50,12 @@ jobs:
         shell: cmd
         run: |
           "C:\Program Files\OpenCppCoverage\OpenCppCoverage.exe" ^
-          --export_type=cobertura:coverage.xml ^
-          --excluded_sources=vcpkg ^
-          --excluded_sources=vcpkg_installed ^
-          --excluded_sources="Program Files" ^
-          --excluded_sources="Program Files (x86)" ^
-          -- ^
-          ColorCopTests\Release\ColorCopTests.exe ^
-          --reporter console
+          --modules ColorCop ^
+          --sources D:\a\ColorCop\ColorCop\ColorCop ^
+          --excluded_sources Tests ^
+          --optimized_build ^
+          --export_type cobertura:coverage.xml ^
+          -- "ColorCopTests\Release\ColorCopTests.exe" --reporter console
       - name: Upload Coverage Report
         if: always()
         uses: actions/upload-artifact@v7
