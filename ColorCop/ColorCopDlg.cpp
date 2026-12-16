@@ -11,7 +11,6 @@
 // Project headers
 #include "ColorCop.h"
 #include "ColorCopDlg.h"
-#include "Label.h"       // used for the links in the AboutDlg
 #include "SystemTray.h"  // used to minimize to the systray
 #include "GdiHelpers.h"  // RAII wrapper for window device contexts
 #include "SamplingBounds.h"
