@@ -63,7 +63,7 @@ class CSystemTray;
 
 class CColorCopDlg : public CDialog {
     // Construction
-     public:
+ public:
     explicit CColorCopDlg(CWnd* pParent = nullptr);  // standard constructor
     COLORREF ColorHistory[kHistoryCount];
     COLORREF CustColorBank[kCustomColorCount];
@@ -119,7 +119,7 @@ class CColorCopDlg : public CDialog {
 
     // ClassWizard generated virtual function overrides
     //{{AFX_VIRTUAL(CColorCopDlg) // NOLINT(whitespace/comments)
-     public:
+ public:
     // Indicates whether ColorCop is running in portable mode. When enabled,
     // all settings are loaded from and saved to the executable directory
     // instead of the user's AppData folder. The flag is set by the app
@@ -127,11 +127,11 @@ class CColorCopDlg : public CDialog {
     bool m_PortableMode = false;
     virtual BOOL PreTranslateMessage(MSG* pMsg);
 
-     protected:
+ protected:
     virtual void DoDataExchange(CDataExchange* pDX);  // DDX/DDV support
                                                       //}}AFX_VIRTUAL // NOLINT(whitespace/comments)
 
-     protected:
+ protected:
     bool m_bvisible;
 
     HICON m_hIcon;
