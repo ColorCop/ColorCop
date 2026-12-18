@@ -1,0 +1,11 @@
+Checks: >
+  -*,
+  clang-analyzer-*,
+  bugprone-*,
+  performance-*,
+  modernize-use-override,
+  readability-container-size-empty
+
+WarningsAsErrors: ''
+HeaderFilterRegex: '.*[\\/]ColorCop[\\/].*'
+FormatStyle: file
