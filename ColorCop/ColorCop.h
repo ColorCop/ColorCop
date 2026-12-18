@@ -20,7 +20,7 @@
 // See ColorCop.cpp for the implementation of this class
 //
 class CColorCopApp : public CWinApp {
-     public:
+ public:
     bool m_PortableMode = false;  // set via command-line switches
 
     CColorCopDlg dlg;
@@ -34,7 +34,7 @@ class CColorCopApp : public CWinApp {
      */
     std::filesystem::path GetSettingsFolder();
 
-     protected:
+ protected:
     void CloseApplication();
     void LoadDefaultSettings();
     void ClipOrCenterRectToMonitor(LPRECT prc, UINT flags);
@@ -44,7 +44,7 @@ class CColorCopApp : public CWinApp {
     // Overrides
     // ClassWizard generated virtual function overrides
     //{{AFX_VIRTUAL(CColorCopApp) // NOLINT(whitespace/comments)
-     public:
+ public:
     virtual BOOL InitInstance();
     bool BringExistingInstanceToFront();
     virtual BOOL InitApplication();

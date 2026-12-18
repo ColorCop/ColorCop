@@ -8,12 +8,12 @@
 #include "resource.h"
 
 class CAboutDlg : public CDialog {
-     public:
+ public:
     CAboutDlg();
 
     enum { IDD = IDD_ABOUTBOX };
 
-     protected:
+ protected:
     afx_msg void OnLinkClicked(NMHDR* pNMHDR, LRESULT* pResult);
 
     DECLARE_MESSAGE_MAP()
