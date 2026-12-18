@@ -94,7 +94,7 @@ BEGIN
 
     LTEXT           "Website:",IDC_STATIC,13,36,29,8
 
-    CONTROL         "<a href=""https://github.com/ColorCop/ColorCop/issues/new"">Github Issues</a>",IDC_MAILLINK, "SysLink", WS_TABSTOP | WS_CHILD | WS_VISIBLE, 48, 51, 133, 12
+    CONTROL         "<a href=""https://github.com/ColorCop/ColorCop/issues/new"">GitHub Issues</a>",IDC_MAILLINK, "SysLink", WS_TABSTOP | WS_CHILD | WS_VISIBLE, 48, 51, 133, 12
 
     END
 

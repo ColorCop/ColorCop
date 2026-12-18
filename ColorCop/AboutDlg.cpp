@@ -7,7 +7,7 @@
 #include "AboutDlg.h"
 #include "resource.h"
 
-#include <shellapi.h>
+#include <shellapi.h>  // ShellExecute
 
 BEGIN_MESSAGE_MAP(CAboutDlg, CDialog)
     ON_NOTIFY(NM_CLICK, IDC_LINK, &CAboutDlg::OnLinkClicked)
@@ -19,19 +19,9 @@ END_MESSAGE_MAP()
 CAboutDlg::CAboutDlg() : CDialog(CAboutDlg::IDD) {
 }
 
-void CAboutDlg::DoDataExchange(CDataExchange* pDX) {
-    CDialog::DoDataExchange(pDX);
-}
-
-BOOL CAboutDlg::OnInitDialog() {
-    CDialog::OnInitDialog();
-    return TRUE;
-}
-
 // cppcheck-suppress constParameterPointer
 void CAboutDlg::OnLinkClicked(NMHDR* pNMHDR, LRESULT* pResult) {
     const auto* pLink = reinterpret_cast<const NMLINK*>(pNMHDR);
-
     const CString url = pLink->item.szUrl;
 
     if (url.Left(8).CompareNoCase(L"https://") == 0 ||
