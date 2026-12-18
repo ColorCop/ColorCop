@@ -129,7 +129,7 @@ class CColorCopDlg : public CDialog {
 
  protected:
     void DoDataExchange(CDataExchange* pDX) override;  // DDX/DDV support
-                                                      //}}AFX_VIRTUAL // NOLINT(whitespace/comments)
+                                                       //}}AFX_VIRTUAL // NOLINT(whitespace/comments)
 
  protected:
     bool m_bvisible;
