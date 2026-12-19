@@ -25,7 +25,7 @@ class CColorCopApp : public CWinApp {
 
     CColorCopDlg dlg;
     CColorCopApp();
-    ~CColorCopApp();
+    ~CColorCopApp() override;
     /* Returns the filesystem path used to store the application's persistent
      * state, including ColorCop.dat and other configuration files. In portable
      * mode, this is the directory containing the executable. In installed mode,
@@ -45,10 +45,10 @@ class CColorCopApp : public CWinApp {
     // ClassWizard generated virtual function overrides
     //{{AFX_VIRTUAL(CColorCopApp) // NOLINT(whitespace/comments)
  public:
-    virtual BOOL InitInstance();
+    BOOL InitInstance() override;
     bool BringExistingInstanceToFront();
-    virtual BOOL InitApplication();
-    virtual void Serialize(CArchive& ar);
+    BOOL InitApplication() override;
+    void Serialize(CArchive& ar) override;
     //}}AFX_VIRTUAL // NOLINT(whitespace/comments)
 
     // Implementation

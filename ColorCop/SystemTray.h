@@ -36,7 +36,7 @@ class CSystemTray : public CWnd {
  public:
     CSystemTray();
     CSystemTray(CWnd* pWnd, UINT uCallbackMessage, LPCTSTR szTip, HICON icon, UINT uID);
-    virtual ~CSystemTray();
+    ~CSystemTray() override;
 
     DECLARE_DYNAMIC(CSystemTray)
 
@@ -75,13 +75,13 @@ class CSystemTray : public CWnd {
     CWnd* GetNotificationWnd() const;
 
     // Default handler for tray notification message
-    virtual LRESULT OnTrayNotification(WPARAM uID, LPARAM lEvent);
+    LRESULT OnTrayNotification(WPARAM uID, LPARAM lEvent);
 
 // Overrides
     // ClassWizard generated virtual function overrides
     //{{AFX_VIRTUAL(CSystemTray) // NOLINT(whitespace/comments)
  protected:
-    virtual LRESULT WindowProc(UINT message, WPARAM wParam, LPARAM lParam);
+    LRESULT WindowProc(UINT message, WPARAM wParam, LPARAM lParam) override;
     //}}AFX_VIRTUAL // NOLINT(whitespace/comments)
 
 // Implementation

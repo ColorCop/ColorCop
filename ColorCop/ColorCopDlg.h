@@ -125,10 +125,10 @@ class CColorCopDlg : public CDialog {
     // instead of the user's AppData folder. The flag is set by the app
     // during command‑line parsing and used by the dialog's persistence logic.
     bool m_PortableMode = false;
-    virtual BOOL PreTranslateMessage(MSG* pMsg);
+    BOOL PreTranslateMessage(MSG* pMsg) override;
 
  protected:
-    virtual void DoDataExchange(CDataExchange* pDX);  // DDX/DDV support
+    void DoDataExchange(CDataExchange* pDX) override;  // DDX/DDV support
                                                       //}}AFX_VIRTUAL // NOLINT(whitespace/comments)
 
  protected:
@@ -265,7 +265,7 @@ class CColorCopDlg : public CDialog {
 
     // Generated message map functions
     //{{AFX_MSG(CColorCopDlg) // NOLINT(whitespace/comments)
-    virtual BOOL OnInitDialog();
+    BOOL OnInitDialog() override;
     afx_msg void OnSysCommand(UINT nID, LPARAM lParam);
     afx_msg void OnPaint();
     afx_msg void OnAbout();
