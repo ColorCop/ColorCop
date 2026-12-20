@@ -10,14 +10,37 @@ This document describes the development workflow, testing expectations, architec
 
 - Windows 10 or Windows 11
 - Visual Studio with the **v145** C++ toolset and MFC components installed
-- [vcpkg](https://learn.microsoft.com/en-us/vcpkg/) — resolves manifest dependencies and builds `ColorCopTests` (set `VCPKG_ROOT` or enable Visual Studio integration)
-- [just](https://just.systems/) — runs `just test` and `just lint` locally
+- [vcpkg](https://github.com/microsoft/vcpkg) — manages C++ dependencies using `vcpkg.json`
+- [just](https://github.com/casey/just) — runs `just test` and `just lint` locally
 
 ### Clone
 
-```sh
+```cmd
 git clone https://github.com/ColorCop/ColorCop.git
 cd ColorCop
+```
+
+### Configure vcpkg
+
+ColorCop uses [vcpkg](https://github.com/microsoft/vcpkg) to manage dependencies declared in `vcpkg.json`.
+
+Install vcpkg if needed:
+
+```cmd
+git clone https://github.com/microsoft/vcpkg.git C:\vcpkg
+C:\vcpkg\bootstrap-vcpkg.bat
+```
+
+Set `VCPKG_ROOT`:
+
+```cmd
+set VCPKG_ROOT=C:\vcpkg
+```
+
+Install dependencies:
+
+```cmd
+%VCPKG_ROOT%\vcpkg.exe install --triplet x86-windows
 ```
 
 ### Build
@@ -49,27 +72,23 @@ Portable logic should generally:
 
 This approach makes the code easier to maintain, test, and modernize over time.
 
-```text
-ColorCop UI (MFC)
-        │
-        ▼
-Portable C++ Modules
-        │
-        ▼
-Catch2 Tests
+```mermaid
+flowchart TD
+    A["ColorCop UI (MFC)"] --> B["Portable C++ Modules"]
+    B --> C["Catch2 Tests"]
 ```
 
 ## Testing
 
 Before submitting a pull request, run:
 
-```sh
+```cmd
 just test
 ```
 
 and
 
-```sh
+```cmd
 just lint
 ```
 
@@ -159,13 +178,7 @@ ColorCop/installer/version.iss
 
 ### Build Invocation
 
-The script locates `MSBuild.exe` using `vswhere` and performs a:
-
-```text
-Release | Win32
-```
-
-rebuild.
+The script locates `MSBuild.exe` using `vswhere` and rebuilds the `Release | Win32` configuration.
 
 ## Release Process
 
@@ -174,19 +187,23 @@ ColorCop releases are driven by Git tags.
 Creating and pushing a new tag:
 
 ```sh
-git tag v5.5.20
-git push origin v5.5.20
+git tag v5.5.0
+git push origin v5.5.0
 ```
 
 triggers GitHub Actions to:
 
-1. Build ColorCop
+1. Build ColorCop and run unit tests
 2. Generate version metadata
-3. Publish a GitHub Release
+3. Sign the executable and installer using SignPath
+4. Generate release artifact attestations
+5. Publish a GitHub Release
+
+The workflow currently uses SignPath's test-signing policy, not production code signing.
 
 ## Post-Release Tasks
 
-GitHub does not provide a post-release event, so the following workflows must be run manually after the GitHub Release is published.
+The following workflows must be run manually after the GitHub Release is published.
 
 ### Publish Chocolatey Package
 
@@ -208,18 +225,18 @@ GitHub does not provide a post-release event, so the following workflows must be
 
 List all tags:
 
-```sh
+```cmd
 git tag --list
 ```
 
 Run tests:
 
-```sh
+```cmd
 just test
 ```
 
 Run linting:
 
-```sh
+```cmd
 just lint
 ```
