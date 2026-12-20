@@ -60,6 +60,9 @@ ColorCop___Win32_Release_without_ALIGN/
 # CMake
 build/
 
+# vcpkg installed dependencies
+/vcpkg_installed/
+
 # Compiled Static libraries
 *.lai
 *.la
