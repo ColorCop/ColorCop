@@ -49,6 +49,15 @@ jobs:
       - name: Install dependencies
         run: vcpkg install --triplet x86-windows --x-install-root=vcpkg_installed
 
+      - name: Show LLVM Toolchain Versions
+        shell: pwsh
+        run: |
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath
+          $llvm = Join-Path $vs "VC\Tools\Llvm\x64\bin"
+
+          & "$llvm\clang-tidy.exe" --version
+          & "$llvm\clang-cl.exe" --version
+
       - name: Build using build.cmd
         run: ./build.cmd
 
