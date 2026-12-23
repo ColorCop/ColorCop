@@ -1,45 +1,48 @@
+---
+Language: Cpp
 BasedOnStyle: LLVM
 
+# --- Line wrapping & comments ---
+ColumnLimit: 100
+ReflowComments: false
+SpacesBeforeTrailingComments: 2
+KeepEmptyLinesAtTheStartOfBlocks: true
+MaxEmptyLinesToKeep: 2
+BinPackArguments: false
+BinPackParameters: false
+AlignAfterOpenBracket: Align
+AlignOperands: AlignAfterOperator
+
+# --- Indentation & tabs ---
 IndentWidth: 4
 TabWidth: 4
 UseTab: Never
+IndentCaseLabels: false
+IndentPPDirectives: None
+PPIndentWidth: 0
+IndentAccessModifiers: false
+AccessModifierOffset: -3
 
+# --- Braces, parens & casts ---
 BreakBeforeBraces: Attach
-
-SortIncludes: false
-IncludeBlocks: Preserve
-AlignEscapedNewlines: DontAlign
-
-MacroBlockBegin: "^BEGIN_"
-MacroBlockEnd: "^END_"
-
-ColumnLimit: 0
+BreakConstructorInitializers: BeforeColon
+ConstructorInitializerAllOnOneLineOrOnePerLine: true
 AllowShortIfStatementsOnASingleLine: false
 AllowShortFunctionsOnASingleLine: Empty
 AllowShortLoopsOnASingleLine: false
-
 PointerAlignment: Left
 SpaceAfterCStyleCast: true
+SpacesInParentheses: false
+SpaceBeforeParens: ControlStatements
 
-BreakConstructorInitializers: BeforeColon
+# --- Includes & macros ---
+SortIncludes: false
+IncludeBlocks: Preserve
+AlignEscapedNewlines: DontAlign
+MacroBlockBegin: "^BEGIN_"
+MacroBlockEnd: "^END_"
 
-IndentCaseLabels: false
-ReflowComments: false
-
-IndentPPDirectives: None
-PPIndentWidth: 0
-
-SpacesBeforeTrailingComments: 2
-
-AccessModifierOffset: -3
-IndentAccessModifiers: false
-
+# --- Alignment ---
 AlignConsecutiveDeclarations: None
 AlignConsecutiveAssignments: None
 AlignConsecutiveMacros: None
-
-KeepEmptyLinesAtTheStartOfBlocks: true
-MaxEmptyLinesToKeep: 2
-
-SpacesInParentheses: false
-SpaceBeforeParens: ControlStatements
