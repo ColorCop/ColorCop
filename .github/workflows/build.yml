@@ -165,6 +165,8 @@ jobs:
     needs: build
     if: github.ref_type == 'tag' || (github.event_name == 'workflow_dispatch' && inputs.release_test)
     runs-on: windows-2025
+    env:
+      IS_RELEASE_TAG: ${{ github.ref_type == 'tag' }}
     permissions:
       contents: write
       id-token: write # Required for attestations
@@ -306,6 +308,7 @@ jobs:
 
       - name: Attest Release Artifacts
         id: attest
+        if: env.IS_RELEASE_TAG == 'true'
         uses: actions/attest@v4
         with:
           subject-path: |
@@ -321,7 +324,7 @@ jobs:
 
       - name: Release to GitHub Releases
         uses: softprops/action-gh-release@v3
-        if: github.ref_type == 'tag'
+        if: env.IS_RELEASE_TAG == 'true'
         with:
           name: ColorCop ${{ needs.build.outputs.version }}
           body: |
