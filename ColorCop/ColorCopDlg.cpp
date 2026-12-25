@@ -198,7 +198,8 @@ BEGIN_MESSAGE_MAP(CColorCopDlg, CDialog)
     ON_COMMAND(ID_POPUP_SAMPLING_5BY5AVERAGE, ChangeTo5x5Sampling)
     ON_UPDATE_COMMAND_UI(ID_POPUP_SAMPLING_5BY5AVERAGE, OnUpdatePopupSampling5by5average)
     ON_COMMAND(ID_POPUP_APPLICATION_EXPANDEDDIALOG, OnPopupApplicationExpandeddialog)
-    ON_UPDATE_COMMAND_UI(ID_POPUP_APPLICATION_EXPANDEDDIALOG, OnUpdatePopupApplicationExpandeddialog)
+    ON_UPDATE_COMMAND_UI(ID_POPUP_APPLICATION_EXPANDEDDIALOG,
+                         OnUpdatePopupApplicationExpandeddialog)
     ON_COMMAND(ID_POPUP_HEXMODE_POWERBUILDER, OnPopupHexmodePowerbuilder)
     ON_UPDATE_COMMAND_UI(ID_POPUP_HEXMODE_POWERBUILDER, OnUpdatePopupHexmodePowerbuilder)
     ON_COMMAND(ID_POPUP_MODE_VISUALBASICHEX, OnPopupModeVisualbasichex)
@@ -213,12 +214,16 @@ BEGIN_MESSAGE_MAP(CColorCopDlg, CDialog)
     ON_COMMAND(ID_POPUP_APPLICATION_HELP, OnPopupApplicationHelp)
     ON_COMMAND(ID_POPUP_APPLICATION_EASYMOVE, OnPopupApplicationEasymove)
     ON_UPDATE_COMMAND_UI(ID_POPUP_APPLICATION_EASYMOVE, OnUpdatePopupApplicationEasymove)
-    ON_COMMAND(ID_POPUP_APPLICATION_MINIMIZETOSYSTEMTRAYONSTART, OnPopupApplicationMinimizetosystemtrayonstart)
-    ON_UPDATE_COMMAND_UI(ID_POPUP_APPLICATION_MINIMIZETOSYSTEMTRAYONSTART, OnUpdatePopupApplicationMinimizetosystemtrayonstart)
+    ON_COMMAND(ID_POPUP_APPLICATION_MINIMIZETOSYSTEMTRAYONSTART,
+               OnPopupApplicationMinimizetosystemtrayonstart)
+    ON_UPDATE_COMMAND_UI(ID_POPUP_APPLICATION_MINIMIZETOSYSTEMTRAYONSTART,
+                         OnUpdatePopupApplicationMinimizetosystemtrayonstart)
     ON_WM_CAPTURECHANGED()
     ON_COMMAND(ID_POPUP_COLOR_CONVERTTOGRAYSCALE, OnPopupColorConverttograyscale)
-    ON_COMMAND(ID_POPUP_APPLICATION_ALLOWMULTIPLEINSTANCES, OnPopupApplicationAllowmultipleinstances)
-    ON_UPDATE_COMMAND_UI(ID_POPUP_APPLICATION_ALLOWMULTIPLEINSTANCES, OnUpdatePopupApplicationAllowmultipleinstances)
+    ON_COMMAND(ID_POPUP_APPLICATION_ALLOWMULTIPLEINSTANCES,
+               OnPopupApplicationAllowmultipleinstances)
+    ON_UPDATE_COMMAND_UI(ID_POPUP_APPLICATION_ALLOWMULTIPLEINSTANCES,
+                         OnUpdatePopupApplicationAllowmultipleinstances)
     ON_COMMAND(ID_POPUP_COLOR_DETECTWEBSAFE, OnPopupColorDetectwebsafe)
     ON_UPDATE_COMMAND_UI(ID_POPUP_COLOR_DETECTWEBSAFE, OnUpdatePopupColorDetectwebsafe)
     ON_COMMAND(ID_POPUP_MODE_RGBFLOAT, OnPopupModeRgbfloat)
@@ -226,13 +231,18 @@ BEGIN_MESSAGE_MAP(CColorCopDlg, CDialog)
     ON_UPDATE_COMMAND_UI(ID_POPUP_MODE_RGBINT, OnUpdatePopupModeRgbint)
     ON_COMMAND(ID_POPUP_MODE_RGBINT, OnPopupModeRgbint)
     ON_COMMAND(ID_POPUP_OPTIONS_MAGNIFYWHILEEYEDROPPING, OnPopupOptionsMagnifywhileeyedropping)
-    ON_UPDATE_COMMAND_UI(ID_POPUP_OPTIONS_MAGNIFYWHILEEYEDROPPING, OnUpdatePopupOptionsMagnifywhileeyedropping)
+    ON_UPDATE_COMMAND_UI(ID_POPUP_OPTIONS_MAGNIFYWHILEEYEDROPPING,
+                         OnUpdatePopupOptionsMagnifywhileeyedropping)
     ON_COMMAND(ID_POPUP_OPTIONS_USECROSSHAIRCURSOR, OnPopupOptionsUsecrosshaircursor)
-    ON_UPDATE_COMMAND_UI(ID_POPUP_OPTIONS_USECROSSHAIRCURSOR, OnUpdatePopupOptionsUsecrosshaircursor)
-    ON_UPDATE_COMMAND_UI(ID_POPUP_OPTIONS_STARTCURSORONEYEDROPPER, OnUpdatePopupOptionsStartcursoroneyedropper)
+    ON_UPDATE_COMMAND_UI(ID_POPUP_OPTIONS_USECROSSHAIRCURSOR,
+                         OnUpdatePopupOptionsUsecrosshaircursor)
+    ON_UPDATE_COMMAND_UI(ID_POPUP_OPTIONS_STARTCURSORONEYEDROPPER,
+                         OnUpdatePopupOptionsStartcursoroneyedropper)
     ON_COMMAND(ID_POPUP_OPTIONS_STARTCURSORONEYEDROPPER, OnPopupOptionsStartcursoroneyedropper)
-    ON_COMMAND(ID_POPUP_SAMPLING_DECREASEMULTIPIXELAVERAGE, OnPopupSamplingDecreasemultipixelaverage)
-    ON_COMMAND(ID_POPUP_SAMPLING_INCREASEMULTIPIXELAVERAGE, OnPopupSamplingIncreasemultipixelaverage)
+    ON_COMMAND(ID_POPUP_SAMPLING_DECREASEMULTIPIXELAVERAGE,
+               OnPopupSamplingDecreasemultipixelaverage)
+    ON_COMMAND(ID_POPUP_SAMPLING_INCREASEMULTIPIXELAVERAGE,
+               OnPopupSamplingIncreasemultipixelaverage)
     ON_COMMAND(ID_POPUP_SAMPLING_MULTIPIXEL, OnPopupSamplingMultipixel)
     ON_UPDATE_COMMAND_UI(ID_POPUP_SAMPLING_MULTIPIXEL, OnUpdatePopupSamplingMultipixel)
     ON_COMMAND(ID_POPUP_SPACE_RGB, OnPopupSpaceRgb)
@@ -302,14 +312,20 @@ BOOL CColorCopDlg::OnInitDialog() {
     pTrayIcon_ = nullptr;
 
     // small icon
-    hIcon_ = (HICON)::LoadImage(
-        AfxGetResourceHandle(), MAKEINTRESOURCE(IDR_MAINFRAME), IMAGE_ICON,
-        GetSystemMetrics(SM_CXSMICON), GetSystemMetrics(SM_CYSMICON), 0);
+    hIcon_ = (HICON)::LoadImage(AfxGetResourceHandle(),
+                                MAKEINTRESOURCE(IDR_MAINFRAME),
+                                IMAGE_ICON,
+                                GetSystemMetrics(SM_CXSMICON),
+                                GetSystemMetrics(SM_CYSMICON),
+                                0);
 
     // large icon
-    m_hIcon = (HICON)::LoadImage(
-        AfxGetResourceHandle(), MAKEINTRESOURCE(IDR_MAINFRAME), IMAGE_ICON,
-        GetSystemMetrics(SM_CXICON), GetSystemMetrics(SM_CYICON), 0);
+    m_hIcon = (HICON)::LoadImage(AfxGetResourceHandle(),
+                                 MAKEINTRESOURCE(IDR_MAINFRAME),
+                                 IMAGE_ICON,
+                                 GetSystemMetrics(SM_CXICON),
+                                 GetSystemMetrics(SM_CYICON),
+                                 0);
 
     SetIcon(hIcon_, FALSE);  // small icon 16x16
     SetIcon(m_hIcon, TRUE);  // big icon 32x32
@@ -340,11 +356,9 @@ BOOL CColorCopDlg::OnInitDialog() {
         //
         // Load UI icons separately from cursors
         //
-        m_EyeLoc.SetIcon(
-            pApp->LoadIcon(IDI_EYEDROPPER));
+        m_EyeLoc.SetIcon(pApp->LoadIcon(IDI_EYEDROPPER));
 
-        m_Magnifier.SetIcon(
-            pApp->LoadIcon(IDI_MAGNIFIER));
+        m_Magnifier.SetIcon(pApp->LoadIcon(IDI_MAGNIFIER));
     }
 
     //
@@ -389,8 +403,7 @@ BOOL CColorCopDlg::OnInitDialog() {
     // Load accelerator resource once MFC instance handle and window are valid
     if (m_hAcceleratorTable == nullptr) {
         m_hAcceleratorTable =
-            ::LoadAccelerators(AfxGetInstanceHandle(),
-                               MAKEINTRESOURCE(IDR_COLORCOP_ACCEL));
+            ::LoadAccelerators(AfxGetInstanceHandle(), MAKEINTRESOURCE(IDR_COLORCOP_ACCEL));
     }
 
     return FALSE;  // return TRUE unless you set the focus to a control
@@ -442,15 +455,15 @@ void CColorCopDlg::SetupSystemMenu() {
         CString text;
 
         // About
-        text.LoadString(IDS_ABOUTBOX);
+        VERIFY(text.LoadString(IDS_ABOUTBOX));
         pSysMenu->InsertMenu(0, MF_BYPOSITION, IDM_ABOUTBOX, text);
 
         // Options
-        text.LoadString(IDS_OPTIONMENU);
+        VERIFY(text.LoadString(IDS_OPTIONMENU));
         pSysMenu->InsertMenu(0, MF_BYPOSITION, IDM_OPTIONMENU, text);
 
         // Always on top
-        text.LoadString(IDS_ALWAYSONTOP);
+        VERIFY(text.LoadString(IDS_ALWAYSONTOP));
         pSysMenu->InsertMenu(0, MF_BYPOSITION, IDM_ALWAYSONTOP, text);
 
         // Separator before built‑in items
@@ -471,24 +484,18 @@ bool CColorCopDlg::LoadPersistentVariables() {
 
     std::filesystem::path settingsFolder = pApp->GetSettingsFolder();
 
-    TRACE(_T("Settings folder: %s\n"),
-          CString(settingsFolder.wstring().c_str()));
+    TRACE(_T("Settings folder: %s\n"), CString(settingsFolder.wstring().c_str()));
     TRACE(_T("BMP_FILE constant: %s\n"), _T(BMP_FILE));
 
     std::filesystem::path bmpPath = settingsFolder / BMP_FILE;
 
     CString strBMPFile(bmpPath.wstring().c_str());
 
-    TRACE(_T("Final BMP path: %s\n"),
-          strBMPFile.GetString());
+    TRACE(_T("Final BMP path: %s\n"), strBMPFile.GetString());
 
     // Load bitmap from file
     hBitmap = reinterpret_cast<HBITMAP>(
-        LoadImage(AfxGetApp()->m_hInstance,
-                  strBMPFile,
-                  IMAGE_BITMAP,
-                  0, 0,
-                  LR_LOADFROMFILE));
+        LoadImage(AfxGetApp()->m_hInstance, strBMPFile, IMAGE_BITMAP, 0, 0, LR_LOADFROMFILE));
 
     if (hBitmap) {
         hZoomBitmap = hBitmap;
@@ -508,11 +515,9 @@ bool CColorCopDlg::LoadPersistentVariables() {
 
     constexpr int kVisibilityMargin = 100;  // px
 
-    bool offscreen =
-        (WinLocX > virtualBounds.right) ||
-        (WinLocY > virtualBounds.bottom) ||
-        (WinLocX + kVisibilityMargin < virtualBounds.left) ||
-        (WinLocY + kVisibilityMargin < virtualBounds.top);
+    bool offscreen = (WinLocX > virtualBounds.right) || (WinLocY > virtualBounds.bottom) ||
+                     (WinLocX + kVisibilityMargin < virtualBounds.left) ||
+                     (WinLocY + kVisibilityMargin < virtualBounds.top);
 
     if (offscreen) {
         WinLocX = kDefaultWinLocX;
@@ -522,8 +527,10 @@ bool CColorCopDlg::LoadPersistentVariables() {
     // Restore window position (no size change)
     ::SetWindowPos(GetSafeHwnd(),
                    (m_Appflags & AlwaysOnTop) ? HWND_TOPMOST : HWND_NOTOPMOST,
-                   WinLocX, WinLocY,
-                   0, 0,
+                   WinLocX,
+                   WinLocY,
+                   0,
+                   0,
                    SWP_NOSIZE);
     // Ensure zoom level is valid after loading settings
     m_MagLevel = std::clamp<int>(m_MagLevel, kMinZoom, kMaxZoom);
@@ -707,11 +714,10 @@ void CColorCopDlg::SetupTaskBarButton() {
 void CColorCopDlg::SetupTrayIcon() {
     if (m_isTrayMinimized && (pTrayIcon_ == 0) && (m_Appflags & MinimizetoTray)) {
         CString strAppName;
-        strAppName.LoadString(IDS_APPLICATION_NAME);
+        VERIFY(strAppName.LoadString(IDS_APPLICATION_NAME));
 
         pTrayIcon_ = new CSystemTray;
-        pTrayIcon_->Create(0, nTrayNotificationMsg_, strAppName,
-                           hIcon_, IDR_SYSTRAY_MENU);
+        pTrayIcon_->Create(0, nTrayNotificationMsg_, strAppName, hIcon_, IDR_SYSTRAY_MENU);
     } else {
         delete pTrayIcon_;
         pTrayIcon_ = 0;
@@ -742,10 +748,13 @@ void CColorCopDlg::OnPaint() {
 
             if (m_Appflags & ExpandedDialog) {
                 ::BitBlt(hdc,
-                         magrect.TopLeft().x + 2, magrect.TopLeft().y + 2,
-                         magrect.Width() - 4, magrect.Height() - 4,
+                         magrect.TopLeft().x + 2,
+                         magrect.TopLeft().y + 2,
+                         magrect.Width() - 4,
+                         magrect.Height() - 4,
                          hdcMem,
-                         0, 0,
+                         0,
+                         0,
                          SRCCOPY);
             }
             ::DeleteDC(hdcMem);
@@ -779,15 +788,17 @@ void CColorCopDlg::RecalcZoom() {
             HGDIOBJ oldMemBmp = ::SelectObject(hdcMem, hBitmap);
             HGDIOBJ oldZoomBmp = ::SelectObject(hdcZoomMem, hZoomBitmap);
 
-            ::StretchBlt(
-                hdcMem,
-                0, 0,
-                magrect.Width(), magrect.Height(),
-                hdcZoomMem,
-                ((magrect.Width()) / 2) - (magwidth / 2),
-                ((magrect.Height()) / 2) - (magheight / 2),
-                magwidth, magheight,
-                SRCCOPY);
+            ::StretchBlt(hdcMem,
+                         0,
+                         0,
+                         magrect.Width(),
+                         magrect.Height(),
+                         hdcZoomMem,
+                         ((magrect.Width()) / 2) - (magwidth / 2),
+                         ((magrect.Height()) / 2) - (magheight / 2),
+                         magwidth,
+                         magheight,
+                         SRCCOPY);
 
             ::SelectObject(hdcMem, oldMemBmp);
             ::SelectObject(hdcZoomMem, oldZoomBmp);
@@ -805,24 +816,19 @@ void CColorCopDlg::RecalcZoom() {
 }
 
 CString CColorCopDlg::BuildColorToolTip(COLORREF color) const {
-    const auto hsv = RGBToHSV(
-        GetRValue(color),
-        GetGValue(color),
-        GetBValue(color));
+    const auto hsv = RGBToHSV(GetRValue(color), GetGValue(color), GetBValue(color));
 
-    const auto colorName =
-        FindNearestColorName(color);
+    const auto colorName = FindNearestColorName(color);
 
     CString tip;
-    tip.Format(
-        _T("Nearest Color: %hs\r\n")
-        _T("H: %.0f\xB0\r\n")
-        _T("S: %.0f%%\r\n")
-        _T("V: %.0f%%"),
-        colorName.data(),
-        hsv.h,
-        hsv.s,
-        hsv.v);
+    tip.Format(_T("Nearest Color: %hs\r\n")
+               _T("H: %.0f\xB0\r\n")
+               _T("S: %.0f%%\r\n")
+               _T("V: %.0f%%"),
+               colorName.data(),
+               hsv.h,
+               hsv.s,
+               hsv.v);
 
     return tip;
 }
@@ -859,16 +865,13 @@ void CColorCopDlg::OnconvertRGB() {
         r = static_cast<float>(m_Reddec) / RGB_MAX_D;
         g = static_cast<float>(m_Greendec) / RGB_MAX_D;
         b = static_cast<float>(m_Bluedec) / RGB_MAX_D;
-        m_Hexcolor.Format(_T("%0.*f,%0.*f,%0.*f"), m_FloatPrecision, r, m_FloatPrecision, g, m_FloatPrecision, b);
+        m_Hexcolor.Format(
+            _T("%0.*f,%0.*f,%0.*f"), m_FloatPrecision, r, m_FloatPrecision, g, m_FloatPrecision, b);
     } else if (m_Appflags & ModeVisualC) {
         m_Hexcolor.Format(_T("0x00%.2x%.2x%.2x"), m_Bluedec, m_Greendec, m_Reddec);
     }
 
-    const auto hsv =
-        RGBToHSV(
-            m_Reddec,
-            m_Greendec,
-            m_Bluedec);
+    const auto hsv = RGBToHSV(m_Reddec, m_Greendec, m_Bluedec);
 
     m_HSV_H = hsv.h;
     m_HSV_S = hsv.s;
@@ -876,11 +879,7 @@ void CColorCopDlg::OnconvertRGB() {
 
     // defensive: if the color preview control exists, update its tooltip with the new HSV values
     if (m_ColorPreview.GetSafeHwnd()) {
-        m_ToolTip.UpdateTipText(
-            BuildColorToolTip(
-                RGB(m_Reddec, m_Greendec, m_Bluedec)),
-            this,
-            1);
+        m_ToolTip.UpdateTipText(BuildColorToolTip(RGB(m_Reddec, m_Greendec, m_Bluedec)), this, 1);
     }
 
     // Only apply uppercase formatting when NOT in Visual C++ hex mode.
@@ -903,16 +902,10 @@ void CColorCopDlg::OnconvertHEX() {
     // --- Format hex string ---
     if (m_Appflags & ModeHTML) {
         // Always emit full 6‑digit HTML hex
-        m_Hexcolor.Format(_T("#%.2x%.2x%.2x"),
-                          m_Reddec,
-                          m_Greendec,
-                          m_Bluedec);
+        m_Hexcolor.Format(_T("#%.2x%.2x%.2x"), m_Reddec, m_Greendec, m_Bluedec);
     } else {
         // Delphi format: $00BBGGRR
-        m_Hexcolor.Format(_T("$00%.2x%.2x%.2x"),
-                          m_Bluedec,
-                          m_Greendec,
-                          m_Reddec);
+        m_Hexcolor.Format(_T("$00%.2x%.2x%.2x"), m_Bluedec, m_Greendec, m_Reddec);
     }
 
     // --- Optional prefix removal ---
@@ -1035,7 +1028,9 @@ void CColorCopDlg::setSeedColor() {
     OrigSwatch.C = m_Bluedec;
 
     // convert the color to HSL
-    RGBtoHSL(static_cast<int>(OrigSwatch.A), static_cast<int>(OrigSwatch.B), static_cast<int>(OrigSwatch.C));
+    RGBtoHSL(static_cast<int>(OrigSwatch.A),
+             static_cast<int>(OrigSwatch.B),
+             static_cast<int>(OrigSwatch.C));
 
     // set the swatch to the HSL values
     OrigSwatch.A = Hue;
@@ -1213,8 +1208,7 @@ void CColorCopDlg::DisplayColor() {
                 insiderect.bottom += m_ntall;
             }
             for (int row = 0; row < 6; row++) {
-                COLORREF fill =
-                    m_HideComplement ? RGB(192, 192, 192) : ColorPal[row][col];
+                COLORREF fill = m_HideComplement ? RGB(192, 192, 192) : ColorPal[row][col];
                 pDC->FillSolidRect(insiderect, fill);
 
                 insiderect.right += m_nwide;
@@ -1255,8 +1249,7 @@ void CColorCopDlg::DisplayColor() {
             insiderect.top += 4;
 
 
-            if ((m_Appflags & Sampling3x3) ||
-                (m_Appflags & Sampling5x5) ||
+            if ((m_Appflags & Sampling3x3) || (m_Appflags & Sampling5x5) ||
                 ((m_Appflags & SamplingMULTI) && (m_iSamplingOffset <= 10))) {
                 insiderect.InflateRect(4 * m_iSamplingOffset, 4 * m_iSamplingOffset);
             }
@@ -1347,10 +1340,7 @@ void CColorCopDlg::OnChangeYellow() {
 
 void CColorCopDlg::OnColorPick() {
     // Initialize the color dialog with the current color and show custom colors.
-    CColorDialog dlgColor(
-        RGB(m_Reddec, m_Greendec, m_Bluedec),
-        CC_RGBINIT | CC_FULLOPEN,
-        this);
+    CColorDialog dlgColor(RGB(m_Reddec, m_Greendec, m_Bluedec), CC_RGBINIT | CC_FULLOPEN, this);
 
     // Persist custom colors between dialog invocations.
     dlgColor.m_cc.lpCustColors = CustColorBank;
@@ -1421,10 +1411,8 @@ void CColorCopDlg::StopCapture() {
     CWinApp* pApp = AfxGetApp();
 
     // Restore the UI tool icons after eyedropper/magnifier capture ends
-    m_EyeLoc.SetIcon(
-        pApp->LoadIcon(IDI_EYEDROPPER));
-    m_Magnifier.SetIcon(
-        pApp->LoadIcon(IDI_MAGNIFIER));
+    m_EyeLoc.SetIcon(pApp->LoadIcon(IDI_EYEDROPPER));
+    m_Magnifier.SetIcon(pApp->LoadIcon(IDI_MAGNIFIER));
 
     bRelativePosition = false;
     // Stop the magnifier/eyedropper update timer.
@@ -1498,7 +1486,8 @@ void CColorCopDlg::OnLButtonDown(UINT nFlags, CPoint point) {
             m_MagLevel++;
         }
 
-        strStatus.LoadString(IDS_MAG_INCREASED);
+        VERIFY(strStatus.LoadString(IDS_MAG_INCREASED));
+
         strStatus.Format(strStatus, m_MagLevel);
         SetStatusBarText(strStatus);
 
@@ -1512,8 +1501,8 @@ void CColorCopDlg::OnLButtonDown(UINT nFlags, CPoint point) {
         if (m_MagLevel != kMinZoom) {
             m_MagLevel--;
         }
+        VERIFY(strStatus.LoadString(IDS_MAG_DECREASED));
 
-        strStatus.LoadString(IDS_MAG_DECREASED);
         strStatus.Format(strStatus, m_MagLevel);
         SetStatusBarText(strStatus);
 
@@ -1557,10 +1546,7 @@ void CColorCopDlg::OnLButtonDown(UINT nFlags, CPoint point) {
         if (m_Appflags & EasyMove) {  // one click move is enabled
             SetCursor(m_hMoveCursor);
 
-            SendMessage(
-                WM_NCLBUTTONDOWN,
-                HTCAPTION,
-                0);
+            SendMessage(WM_NCLBUTTONDOWN, HTCAPTION, 0);
         }
     }
 }
@@ -1577,7 +1563,7 @@ void CColorCopDlg::OnLButtonDblClk(UINT nFlags, CPoint point) {
     } else if (pWnd && pWnd->GetSafeHwnd() == m_MagWindow.GetSafeHwnd()) {
         if (hBitmap) {
             CString strQuestion;
-            strQuestion.LoadString(IDS_COPY_BITMAP);
+            VERIFY(strQuestion.LoadString(IDS_COPY_BITMAP));
 
             if (IDYES == AfxMessageBox(strQuestion, MB_YESNO)) {
                 if (::OpenClipboard(CCopHWND)) {
@@ -1629,19 +1615,15 @@ void CColorCopDlg::ApplyTheme() {
     BOOL useDark = (m_Appflags & DarkMode);
 
     BOOL dark = useDark ? TRUE : FALSE;
-    DwmSetWindowAttribute(GetSafeHwnd(),
-                          DWMWA_USE_IMMERSIVE_DARK_MODE,
-                          &dark,
-                          sizeof(dark));
+    DwmSetWindowAttribute(GetSafeHwnd(), DWMWA_USE_IMMERSIVE_DARK_MODE, &dark, sizeof(dark));
 
     Invalidate(TRUE);
     UpdateWindow();
 }
 
 void CColorCopDlg::OnUpdateThemeSystem(CCmdUI* pCmdUI) {
-    BOOL isChecked = static_cast<BOOL>(
-        ((m_Appflags & DarkMode) == 0) &&
-        ((m_Appflags & ForceLight) == 0));
+    BOOL isChecked =
+        static_cast<BOOL>(((m_Appflags & DarkMode) == 0) && ((m_Appflags & ForceLight) == 0));
     pCmdUI->SetCheck(isChecked);
 }
 
@@ -1667,8 +1649,7 @@ HBITMAP CColorCopDlg::CopyBitmap(HBITMAP hBitmapSrc) {
     ::SelectObject(hdcSrc, hBitmapSrc);
     ::SelectObject(hdcDst, hBitmapDst);
 
-    ::BitBlt(hdcDst, 0, 0, bitmap.bmWidth, bitmap.bmHeight,
-             hdcSrc, 0, 0, SRCCOPY);
+    ::BitBlt(hdcDst, 0, 0, bitmap.bmWidth, bitmap.bmHeight, hdcSrc, 0, 0, SRCCOPY);
 
     ::DeleteDC(hdcSrc);
     ::DeleteDC(hdcDst);
@@ -1732,20 +1713,13 @@ void CColorCopDlg::OnMouseMove(UINT nFlags, CPoint point) {
     if (CWnd* pWnd = ChildWindowFromPoint(point)) {
         const HWND h = pWnd->GetSafeHwnd();
 
-        if (h == m_EyeLoc.GetSafeHwnd() ||
-            h == m_Magnifier.GetSafeHwnd() ||
-            h == m_MagPlus.GetSafeHwnd() ||
-            h == m_MagMinus.GetSafeHwnd() ||
-            h == m_Q1.GetSafeHwnd() ||
-            h == m_Q2.GetSafeHwnd() ||
-            h == m_Q3.GetSafeHwnd() ||
-            h == m_Q4.GetSafeHwnd() ||
-            h == m_Q5.GetSafeHwnd() ||
-            h == m_Q6.GetSafeHwnd() ||
+        if (h == m_EyeLoc.GetSafeHwnd() || h == m_Magnifier.GetSafeHwnd() ||
+            h == m_MagPlus.GetSafeHwnd() || h == m_MagMinus.GetSafeHwnd() ||
+            h == m_Q1.GetSafeHwnd() || h == m_Q2.GetSafeHwnd() || h == m_Q3.GetSafeHwnd() ||
+            h == m_Q4.GetSafeHwnd() || h == m_Q5.GetSafeHwnd() || h == m_Q6.GetSafeHwnd() ||
             h == m_Q7.GetSafeHwnd()) {
             SetCursor(m_hHandCursor);
-        } else if (h == m_MagWindow.GetSafeHwnd() ||
-                   h == m_ColorPalette.GetSafeHwnd()) {
+        } else if (h == m_MagWindow.GetSafeHwnd() || h == m_ColorPalette.GetSafeHwnd()) {
             SetCursor(m_hEyeCursor);
         }
     }
@@ -1781,22 +1755,27 @@ void CColorCopDlg::GetScreenBitmap(CPoint point) {
     const int magwidth = magrect.Width() / level;
     const int magheight = magrect.Height() / level;
 
-    ::BitBlt(hdcZoomMem,                         // destination DC
-             0, 0,                               // destination upper left (always 0, 0)
-             magrect.Width(), magrect.Height(),  // w x h of destination
-             hdc,                                // source DC
-             point.x - (magrect.Width() / 2),    // x coordinate of source
-             point.y - (magrect.Height() / 2),   // y coordinate of source
-             SRCCOPY);                           // raster mode
+    ::BitBlt(hdcZoomMem,  // destination DC
+             0,
+             0,  // destination upper left (always 0, 0)
+             magrect.Width(),
+             magrect.Height(),                  // w x h of destination
+             hdc,                               // source DC
+             point.x - (magrect.Width() / 2),   // x coordinate of source
+             point.y - (magrect.Height() / 2),  // y coordinate of source
+             SRCCOPY);                          // raster mode
 
-    ::StretchBlt(hdcMem,                             // destination DC
-                 0, 0,                               // destination upper left (always 0, 0)
-                 magrect.Width(), magrect.Height(),  // w x h of destination
-                 hdc,                                // source DC
-                 point.x - (magwidth / 2),           // x coordinate of source
-                 point.y - (magheight / 2),          // y coordinate of source
-                 magwidth, magheight,                // width of source
-                 SRCCOPY);                           // raster mode
+    ::StretchBlt(hdcMem,  // destination DC
+                 0,
+                 0,  // destination upper left (always 0, 0)
+                 magrect.Width(),
+                 magrect.Height(),           // w x h of destination
+                 hdc,                        // source DC
+                 point.x - (magwidth / 2),   // x coordinate of source
+                 point.y - (magheight / 2),  // y coordinate of source
+                 magwidth,
+                 magheight,  // width of source
+                 SRCCOPY);   // raster mode
 
     ::DeleteDC(hdcMem);
     ::DeleteDC(hdcZoomMem);
@@ -1823,19 +1802,14 @@ void CColorCopDlg::GetHistoryColor(int Cindex) {
 }
 
 void CColorCopDlg::AdvanceColorHistory() {
-    PushColorHistory(
-        ColorHistory,
-        RGB(m_Reddec, m_Greendec, m_Bluedec));
+    PushColorHistory(ColorHistory, RGB(m_Reddec, m_Greendec, m_Bluedec));
 
     UpdateHistoryToolTips();
 }
 
 void CColorCopDlg::UpdateHistoryToolTips() {
     for (size_t i = 0; i < std::size(ColorHistory); ++i) {
-        m_ToolTip.UpdateTipText(
-            BuildColorToolTip(ColorHistory[i]),
-            this,
-            static_cast<UINT>(i + 3));
+        m_ToolTip.UpdateTipText(BuildColorToolTip(ColorHistory[i]), this, static_cast<UINT>(i + 3));
     }
 }
 
@@ -1864,8 +1838,7 @@ BOOL CColorCopDlg::PreTranslateMessage(MSG* pMsg) {
     POINT pt;  // cursor location
 
     // Forward mouse messages to tooltip control
-    if (m_ToolTip.GetSafeHwnd() &&
-        ::IsWindow(m_ToolTip.GetSafeHwnd())) {
+    if (m_ToolTip.GetSafeHwnd() && ::IsWindow(m_ToolTip.GetSafeHwnd())) {
         m_ToolTip.RelayEvent(pMsg);
     }
 
@@ -1901,7 +1874,7 @@ BOOL CColorCopDlg::PreTranslateMessage(MSG* pMsg) {
             case VK_CONTROL:
                 if (m_isEyedropping && GetCursorPos(&RelativePoint)) {
                     RelativePointEnd = RelativePoint;
-                    strStatus.LoadString(IDS_RELATIVE_POS);
+                    VERIFY(strStatus.LoadString(IDS_RELATIVE_POS));
                     strStatus.Format(strStatus, 0, 0, 0, 90);
                     SetStatusBarText(strStatus);
 
@@ -2089,18 +2062,15 @@ void CColorCopDlg::OnDestroy() {
 
     TRACE(_T("Portable mode: %d\n"), m_PortableMode);
 
-    TRACE(_T("Settings folder: %s\n"),
-          CString(settingsFolder.wstring().c_str()));
+    TRACE(_T("Settings folder: %s\n"), CString(settingsFolder.wstring().c_str()));
 
-    TRACE(_T("BMP_FILE constant: %s\n"),
-          _T(BMP_FILE));
+    TRACE(_T("BMP_FILE constant: %s\n"), _T(BMP_FILE));
 
     std::filesystem::path bmpPath = settingsFolder / BMP_FILE;
 
     CString strBMPFile(bmpPath.wstring().c_str());
 
-    TRACE(_T("Final BMP path: %s\n"),
-          strBMPFile.GetString());
+    TRACE(_T("Final BMP path: %s\n"), strBMPFile.GetString());
 
     HWND curwindowhwnd = m_hWnd;
 
@@ -2141,17 +2111,17 @@ void CColorCopDlg::ToggleOnTop(bool bSetStatusbartext) {
     }
 
     // Unified Win32 call — no MFC wndTopMost wrapper
-    ::SetWindowPos(
-        GetSafeHwnd(),
-        makeTopMost ? HWND_TOPMOST : HWND_NOTOPMOST,
-        0, 0, 0, 0,
-        SWP_NOMOVE | SWP_NOSIZE);
+    ::SetWindowPos(GetSafeHwnd(),
+                   makeTopMost ? HWND_TOPMOST : HWND_NOTOPMOST,
+                   0,
+                   0,
+                   0,
+                   0,
+                   SWP_NOMOVE | SWP_NOSIZE);
 
     // Sync system menu checkbox
     if (CMenu* pSysMenu = GetSystemMenu(FALSE)) {
-        pSysMenu->CheckMenuItem(
-            IDM_ALWAYSONTOP,
-            makeTopMost ? MF_CHECKED : MF_UNCHECKED);
+        pSysMenu->CheckMenuItem(IDM_ALWAYSONTOP, makeTopMost ? MF_CHECKED : MF_UNCHECKED);
     }
 }
 
@@ -2234,10 +2204,10 @@ void CColorCopDlg::OnPopupColorConverttograyscale() {
     //
     // If R, G, and B are already equal, the color is already gray.
     if ((m_Reddec == m_Greendec) && (m_Greendec == m_Bluedec)) {
-        strStatus.LoadString(IDS_COLOR_GRAY);
+        VERIFY(strStatus.LoadString(IDS_COLOR_GRAY));
         SetStatusBarText(strStatus);
     } else {
-        strStatus.LoadString(IDS_COLOR_CONVERT_GRAY);
+        VERIFY(strStatus.LoadString(IDS_COLOR_CONVERT_GRAY));
         SetStatusBarText(strStatus);
 
         //
@@ -2320,7 +2290,6 @@ void CColorCopDlg::TestForWebsafe() {
         m_Bluedec = DecimalToWebsafe(m_Bluedec);
     }
 }
-
 
 void CColorCopDlg::OnOptionsOmitsymbol() {
     m_Appflags ^= OmitPound;
@@ -2470,9 +2439,7 @@ void CColorCopDlg::OnRButtonDown(UINT nFlags, CPoint point) {
     ClientToScreen(&point);
     CMenu* pPopup = tempMenu.GetSubMenu(0);
 
-    pPopup->TrackPopupMenu(TPM_LEFTALIGN | TPM_RIGHTBUTTON,
-                           point.x, point.y,
-                           this, NULL);
+    pPopup->TrackPopupMenu(TPM_LEFTALIGN | TPM_RIGHTBUTTON, point.x, point.y, this, NULL);
 
 
     CDialog::OnRButtonDown(nFlags, point);
@@ -2490,8 +2457,7 @@ void CColorCopDlg::ChangeTo1pixelSampling() {
 
         // Update cursor
         if (CWinApp* pApp = AfxGetApp()) {
-            m_EyeLoc.SetIcon(
-                pApp->LoadIcon(IDI_EYEDROPPER));
+            m_EyeLoc.SetIcon(pApp->LoadIcon(IDI_EYEDROPPER));
         }
     }
 
@@ -2506,8 +2472,7 @@ void CColorCopDlg::ChangeTo3x3Sampling() {
 
         // Update cursor
         if (CWinApp* pApp = AfxGetApp()) {
-            m_EyeLoc.SetIcon(
-                pApp->LoadIcon(IDI_EYEDROPPER));
+            m_EyeLoc.SetIcon(pApp->LoadIcon(IDI_EYEDROPPER));
         }
     }
 
@@ -2525,8 +2490,7 @@ void CColorCopDlg::ChangeTo5x5Sampling() {
 
         // Update cursor
         if (CWinApp* pApp = AfxGetApp()) {
-            m_EyeLoc.SetIcon(
-                pApp->LoadIcon(IDI_EYEDROPPER));
+            m_EyeLoc.SetIcon(pApp->LoadIcon(IDI_EYEDROPPER));
         }
     }
 
@@ -2550,7 +2514,8 @@ void CColorCopDlg::OnUpdatePopupSampling3by3average(CCmdUI* pCmdUI) {
 }
 
 // Compute the average RGB value of a square region centered on `point`.
-bool CColorCopDlg::AveragePixelArea(HDC hdc, int* outRed, int* outGreen, int* outBlue, CPoint point) {
+bool CColorCopDlg::AveragePixelArea(
+    HDC hdc, int* outRed, int* outGreen, int* outBlue, CPoint point) {
     // The region size is (2 * m_iSamplingOffset + 1) on each side.
     int64_t redTotal = 0;
     int64_t greenTotal = 0;
@@ -2561,27 +2526,15 @@ bool CColorCopDlg::AveragePixelArea(HDC hdc, int* outRed, int* outGreen, int* ou
 
     // Clamp sampling to the virtual desktop so multi-monitor
     // configurations with negative coordinates work correctly.
-    const int virtualLeft =
-        GetSystemMetrics(SM_XVIRTUALSCREEN);
-    const int virtualTop =
-        GetSystemMetrics(SM_YVIRTUALSCREEN);
+    const int virtualLeft = GetSystemMetrics(SM_XVIRTUALSCREEN);
+    const int virtualTop = GetSystemMetrics(SM_YVIRTUALSCREEN);
 
-    const int virtualRight =
-        virtualLeft +
-        GetSystemMetrics(SM_CXVIRTUALSCREEN) - 1;
+    const int virtualRight = virtualLeft + GetSystemMetrics(SM_CXVIRTUALSCREEN) - 1;
 
-    const int virtualBottom =
-        virtualTop +
-        GetSystemMetrics(SM_CYVIRTUALSCREEN) - 1;
+    const int virtualBottom = virtualTop + GetSystemMetrics(SM_CYVIRTUALSCREEN) - 1;
 
     const SampleBounds bounds = ComputeSampleBounds(
-        point.x,
-        point.y,
-        offset,
-        virtualLeft,
-        virtualTop,
-        virtualRight,
-        virtualBottom);
+        point.x, point.y, offset, virtualLeft, virtualTop, virtualRight, virtualBottom);
 
     // Walk the sampling region and accumulate RGB components.
     for (int xrel = bounds.xmin; xrel <= bounds.xmax; ++xrel) {
@@ -2611,9 +2564,7 @@ bool CColorCopDlg::AveragePixelArea(HDC hdc, int* outRed, int* outGreen, int* ou
 
     // Check whether the averaged color differs from the previously stored sample.
     // This avoids unnecessary updates when the sampled color hasn't changed.
-    if (redTotal != m_Reddec ||
-        greenTotal != m_Greendec ||
-        blueTotal != m_Bluedec) {
+    if (redTotal != m_Reddec || greenTotal != m_Greendec || blueTotal != m_Bluedec) {
         *outRed = static_cast<int>(redTotal);
         *outGreen = static_cast<int>(greenTotal);
         *outBlue = static_cast<int>(blueTotal);
@@ -2781,15 +2732,15 @@ void CColorCopDlg::SetStatusBarText(LPCTSTR statusText) {
 
 void CColorCopDlg::SetStatusBarText(UINT strResource, int toggleVal) {
     CString text;
-    text.LoadString(strResource);
+    VERIFY(text.LoadString(strResource));
 
     if (toggleVal == 1) {
         CString on;
-        on.LoadString(IDS_ON);
+        VERIFY(on.LoadString(IDS_ON));
         text += _T(" ") + on;
     } else if (toggleVal == 2) {
         CString off;
-        off.LoadString(IDS_OFF);
+        VERIFY(off.LoadString(IDS_OFF));
         text += _T(" ") + off;
     }
 
@@ -2888,11 +2839,7 @@ void CColorCopDlg::UpdateCapturePoint(CPoint point) {
                     m_Greendec = GetGValue(crefxy);
                     m_Bluedec = GetBValue(crefxy);
 
-                    const auto cmyk =
-                        RGBToCMYK(
-                            m_Reddec,
-                            m_Greendec,
-                            m_Bluedec);
+                    const auto cmyk = RGBToCMYK(m_Reddec, m_Greendec, m_Bluedec);
 
                     m_Cyan = cmyk.c;
                     m_Magenta = cmyk.m;
@@ -2904,19 +2851,9 @@ void CColorCopDlg::UpdateCapturePoint(CPoint point) {
             }
         } else {
             // 3×3, 5×5, or multi‑pixel sampling
-            skipColor =
-                AveragePixelArea(
-                    hdc,
-                    &m_Reddec,
-                    &m_Greendec,
-                    &m_Bluedec,
-                    point);
+            skipColor = AveragePixelArea(hdc, &m_Reddec, &m_Greendec, &m_Bluedec, point);
 
-            const auto cmyk =
-                RGBToCMYK(
-                    m_Reddec,
-                    m_Greendec,
-                    m_Bluedec);
+            const auto cmyk = RGBToCMYK(m_Reddec, m_Greendec, m_Bluedec);
 
             m_Cyan = cmyk.c;
             m_Magenta = cmyk.m;
@@ -2939,27 +2876,22 @@ void CColorCopDlg::UpdateCapturePoint(CPoint point) {
             const double length = std::sqrt(w * w + h * h);
             const double angle = std::atan2(h, w) * (180.0 / std::numbers::pi);
 
-            strStatus.LoadString(IDS_RELATIVE_POS);
+            VERIFY(strStatus.LoadString(IDS_RELATIVE_POS));
             strStatus.Format(strStatus, dx, dy, length, angle);
-        } else if ((m_Appflags & Sampling3x3) ||
-                   (m_Appflags & Sampling5x5) ||
+        } else if ((m_Appflags & Sampling3x3) || (m_Appflags & Sampling5x5) ||
                    (m_Appflags & SamplingMULTI)) {
-            strStatus.LoadString(IDS_EYEDROPPING);
+            VERIFY(strStatus.LoadString(IDS_EYEDROPPING));
             strStatus += ", %dx%d";
-            strStatus.Format(strStatus,
-                             point.x,
-                             point.y,
-                             m_iSamplingOffset * 2 + 1,
-                             m_iSamplingOffset * 2 + 1);
+            strStatus.Format(
+                strStatus, point.x, point.y, m_iSamplingOffset * 2 + 1, m_iSamplingOffset * 2 + 1);
         } else {
-            strStatus.LoadString(IDS_EYEDROPPING);
+            VERIFY(strStatus.LoadString(IDS_EYEDROPPING));
 
             if (m_Appflags & DetectWebsafeColors) {
                 CString strWebSafe;
-                strWebSafe.LoadString(
-                    isWebsafeColor(m_Reddec, m_Greendec, m_Bluedec)
-                        ? IDS_WEBSAFE
-                        : IDS_NOT_WEBSAFE);
+                VERIFY(strWebSafe.LoadString(isWebsafeColor(m_Reddec, m_Greendec, m_Bluedec)
+                                                 ? IDS_WEBSAFE
+                                                 : IDS_NOT_WEBSAFE));
                 strStatus += strWebSafe;
             }
 
@@ -2990,7 +2922,7 @@ void CColorCopDlg::UpdateCapturePoint(CPoint point) {
     // Magnifier mode
     //
     if (m_isMagnifying) {
-        strStatus.LoadString(IDS_MAGNIFYING);
+        VERIFY(strStatus.LoadString(IDS_MAGNIFYING));
         strStatus.Format(strStatus, point.x, point.y, m_MagLevel);
 
         SetStatusBarText(strStatus);
@@ -3028,7 +2960,7 @@ void CColorCopDlg::OnTimer(UINT nIDEvent) {
                 m_MagLevel--;
             }
 
-            strStatus.LoadString(IDS_MAG_DECREASED);
+            VERIFY(strStatus.LoadString(IDS_MAG_DECREASED));
             strStatus.Format(strStatus, m_MagLevel);
             SetStatusBarText(strStatus);
 
@@ -3039,7 +2971,7 @@ void CColorCopDlg::OnTimer(UINT nIDEvent) {
                 m_MagLevel++;
             }
 
-            strStatus.LoadString(IDS_MAG_INCREASED);
+            VERIFY(strStatus.LoadString(IDS_MAG_INCREASED));
             strStatus.Format(strStatus, m_MagLevel);
             SetStatusBarText(strStatus);
 
@@ -3135,8 +3067,7 @@ void CColorCopDlg::OnPopupOptionsUsecrosshaircursor() {
     else
         m_hEyeCursor = pApp->LoadCursor(IDC_EYEDROPPER);
 
-    m_EyeLoc.SetIcon(
-        pApp->LoadIcon(IDI_EYEDROPPER));
+    m_EyeLoc.SetIcon(pApp->LoadIcon(IDI_EYEDROPPER));
 }
 
 void CColorCopDlg::OnUpdatePopupOptionsUsecrosshaircursor(CCmdUI* pCmdUI) {
@@ -3171,8 +3102,7 @@ void CColorCopDlg::FireOptionMenu() {
 
     ClientToScreen(&targetp);
     CMenu* pPopup = tempMenu.GetSubMenu(0);
-    pPopup->TrackPopupMenu(TPM_LEFTALIGN | TPM_RIGHTBUTTON,
-                           targetp.x, targetp.y, this, NULL);
+    pPopup->TrackPopupMenu(TPM_LEFTALIGN | TPM_RIGHTBUTTON, targetp.x, targetp.y, this, NULL);
 }
 
 
@@ -3216,7 +3146,8 @@ PBITMAPINFO CColorCopDlg::CreateBitmapInfoStruct(HWND /*hwnd*/, HBITMAP hBmp) {
 
     const SIZE_T totalSize = headerSize + paletteSize;
 
-    PBITMAPINFO pbmi = static_cast<PBITMAPINFO>(HeapAlloc(GetProcessHeap(), HEAP_ZERO_MEMORY, totalSize));
+    PBITMAPINFO pbmi =
+        static_cast<PBITMAPINFO>(HeapAlloc(GetProcessHeap(), HEAP_ZERO_MEMORY, totalSize));
     if (!pbmi) {
         return nullptr;
     }
@@ -3240,8 +3171,8 @@ PBITMAPINFO CColorCopDlg::CreateBitmapInfoStruct(HWND /*hwnd*/, HBITMAP hBmp) {
     return pbmi;
 }
 
-void CColorCopDlg::CreateBMPFile(HWND /*hwnd*/, LPTSTR pszFile,
-                                 PBITMAPINFO pbi, HBITMAP hBMP, HDC hDC) {
+void CColorCopDlg::CreateBMPFile(
+    HWND /*hwnd*/, LPTSTR pszFile, PBITMAPINFO pbi, HBITMAP hBMP, HDC hDC) {
     HANDLE hf;               // file handle
     BITMAPFILEHEADER hdr;    // bitmap file-header
     PBITMAPINFOHEADER pbih;  // bitmap info-header
@@ -3253,13 +3184,8 @@ void CColorCopDlg::CreateBMPFile(HWND /*hwnd*/, LPTSTR pszFile,
 
     // Retrieve the color table (RGBQUAD array) and the bits
     // (array of palette indices) from the DIB.
-    if (!GetDIBits(hDC,
-                   hBMP,
-                   0,
-                   static_cast<WORD>(pbih->biHeight),
-                   bits.data(),
-                   pbi,
-                   DIB_RGB_COLORS)) {
+    if (!GetDIBits(
+            hDC, hBMP, 0, static_cast<WORD>(pbih->biHeight), bits.data(), pbi, DIB_RGB_COLORS)) {
         AfxMessageBox(_T("GetDIBits failed"));
         return;
     }
@@ -3275,30 +3201,24 @@ void CColorCopDlg::CreateBMPFile(HWND /*hwnd*/, LPTSTR pszFile,
                     FILE_ATTRIBUTE_NORMAL,
                     (HANDLE) NULL);
     if (hf == INVALID_HANDLE_VALUE) {
-        TRACE(_T("CreateFile failed. File=%s Error=%lu\n"),
-              pszFile,
-              GetLastError());
+        TRACE(_T("CreateFile failed. File=%s Error=%lu\n"), pszFile, GetLastError());
         return;
     }
 
     hdr.bfType = 0x4d42;  // 0x42 = "B" 0x4d = "M"
 
     // Compute the size of the entire file.
-    hdr.bfSize = static_cast<DWORD>((sizeof(BITMAPFILEHEADER)) +
-                                    pbih->biSize + pbih->biClrUsed * sizeof(RGBQUAD) + pbih->biSizeImage);
+    hdr.bfSize = static_cast<DWORD>((sizeof(BITMAPFILEHEADER)) + pbih->biSize +
+                                    pbih->biClrUsed * sizeof(RGBQUAD) + pbih->biSizeImage);
     hdr.bfReserved1 = 0;
     hdr.bfReserved2 = 0;
 
     // Compute the offset to the array of color indices.
-    hdr.bfOffBits = static_cast<DWORD>(sizeof(BITMAPFILEHEADER)) +
-                    pbih->biSize + pbih->biClrUsed * sizeof(RGBQUAD);
+    hdr.bfOffBits = static_cast<DWORD>(sizeof(BITMAPFILEHEADER)) + pbih->biSize +
+                    pbih->biClrUsed * sizeof(RGBQUAD);
 
     // Copy the BITMAPFILEHEADER into the .BMP file.
-    if (!WriteFile(hf,
-                   &hdr,
-                   sizeof(hdr),
-                   &dwTmp,
-                   nullptr)) {
+    if (!WriteFile(hf, &hdr, sizeof(hdr), &dwTmp, nullptr)) {
         CloseHandle(hf);
         AfxMessageBox(_T("WriteFile failed"));
         return;
@@ -3307,8 +3227,7 @@ void CColorCopDlg::CreateBMPFile(HWND /*hwnd*/, LPTSTR pszFile,
     // Copy the BITMAPINFOHEADER and RGBQUAD array into the file.
     if (!WriteFile(hf,
                    pbih,
-                   sizeof(BITMAPINFOHEADER) +
-                       pbih->biClrUsed * sizeof(RGBQUAD),
+                   sizeof(BITMAPINFOHEADER) + pbih->biClrUsed * sizeof(RGBQUAD),
                    &dwTmp,
                    nullptr)) {
         CloseHandle(hf);
@@ -3317,11 +3236,7 @@ void CColorCopDlg::CreateBMPFile(HWND /*hwnd*/, LPTSTR pszFile,
     }
 
     // Write the bitmap image data to the .BMP file.
-    if (!WriteFile(hf,
-                   bits.data(),
-                   pbih->biSizeImage,
-                   &dwTmp,
-                   nullptr)) {
+    if (!WriteFile(hf, bits.data(), pbih->biSizeImage, &dwTmp, nullptr)) {
         AfxMessageBox(_T("WriteFile failed"));
     }
 
@@ -3352,14 +3267,13 @@ void CColorCopDlg::OnPopupSamplingDecreasemultipixelaverage() {
 
     CString strStatus;
 
-    (void) strStatus.LoadString(IDS_MULTIPIX_SET);
+    VERIFY(strStatus.LoadString(IDS_MULTIPIX_SET));
 
     if (m_iSamplingOffset > MULTIPIX_MIN) {
         m_iSamplingOffset--;
-        strStatus.Format(strStatus, m_iSamplingOffset * 2 + 1,
-                         m_iSamplingOffset * 2 + 1);
+        strStatus.Format(strStatus, m_iSamplingOffset * 2 + 1, m_iSamplingOffset * 2 + 1);
     } else {
-        (void) strStatus.LoadString(IDS_MULTIPIX_LIMIT);
+        VERIFY(strStatus.LoadString(IDS_MULTIPIX_LIMIT));
         strStatus.Format(strStatus, MULTIPIX_MIN * 2 + 1, MULTIPIX_MAX * 2 + 1);
     }
 
@@ -3371,13 +3285,14 @@ void CColorCopDlg::OnPopupSamplingIncreasemultipixelaverage() {
     m_Appflags |= SamplingMULTI;
 
     CString strStatus = "";
-    strStatus.LoadString(IDS_MULTIPIX_SET);
+    VERIFY(strStatus.LoadString(IDS_MULTIPIX_SET));
+
 
     if (m_iSamplingOffset < MULTIPIX_MAX) {
         m_iSamplingOffset++;
         strStatus.Format(strStatus, m_iSamplingOffset * 2 + 1, m_iSamplingOffset * 2 + 1);
     } else {
-        strStatus.LoadString(IDS_MULTIPIX_LIMIT);
+        VERIFY(strStatus.LoadString(IDS_MULTIPIX_LIMIT));
         strStatus.Format(strStatus, MULTIPIX_MIN * 2 + 1, MULTIPIX_MAX * 2 + 1);
     }
     SetStatusBarText(strStatus);
@@ -3427,13 +3342,13 @@ void CColorCopDlg::ChangeColorSpace(bool bRGB) {
         // Show Blue
         GetDlgItem(IDC_BLUE)->ShowWindow(SW_SHOW);
         // R
-        txt.LoadString(IDS_R);
+        VERIFY(txt.LoadString(IDS_R));
         m_Lbl1.SetWindowText(txt);
         // G
-        txt.LoadString(IDS_G);
+        VERIFY(txt.LoadString(IDS_G));
         m_Lbl2.SetWindowText(txt);
         // B
-        txt.LoadString(IDS_B);
+        VERIFY(txt.LoadString(IDS_B));
         m_Lbl3.SetWindowText(txt);
         // Hide 4th Label
         m_Lbl4.ShowWindow(SW_HIDE);
@@ -3457,18 +3372,18 @@ void CColorCopDlg::ChangeColorSpace(bool bRGB) {
         GetDlgItem(IDC_BLACK)->ShowWindow(SW_SHOW);
 
         // C
-        txt.LoadString(IDS_C);
+        VERIFY(txt.LoadString(IDS_C));
         m_Lbl1.SetWindowText(txt);
         // M
-        txt.LoadString(IDS_M);
+        VERIFY(txt.LoadString(IDS_M));
         m_Lbl2.SetWindowText(txt);
 
         // Y
-        txt.LoadString(IDS_Y);
+        VERIFY(txt.LoadString(IDS_Y));
         m_Lbl3.SetWindowText(txt);
 
         // K
-        txt.LoadString(IDS_K);
+        VERIFY(txt.LoadString(IDS_K));
         m_Lbl4.SetWindowText(txt);
 
         m_Lbl4.ShowWindow(SW_SHOW);
