@@ -1,0 +1,17 @@
+Checks: >
+  -*,
+  clang-analyzer-*,
+  bugprone-*,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-narrowing-conversions,
+  -bugprone-swit​ch-missing-default-case,
+  -bugprone-derived-method-shadowing-base-method,
+  performance-*,
+  modernize-use-override,
+  readability-container-size-empty
+
+WarningsAsErrors: ''
+HeaderFilterRegex: '.*[\\/]ColorCop[\\/].*'
+FormatStyle: file
+ExtraArgs:
+  - -Wno-error=unused-command-line-argument

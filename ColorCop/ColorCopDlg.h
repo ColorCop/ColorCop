@@ -129,7 +129,7 @@ class CColorCopDlg : public CDialog {
 
  protected:
     void DoDataExchange(CDataExchange* pDX) override;  // DDX/DDV support
-                                                      //}}AFX_VIRTUAL // NOLINT(whitespace/comments)
+                                                       //}}AFX_VIRTUAL // NOLINT(whitespace/comments)
 
  protected:
     bool m_bvisible;
@@ -330,7 +330,7 @@ class CColorCopDlg : public CDialog {
     afx_msg BOOL OnMouseWheel(UINT nFlags, int16_t zDelta, CPoint pt);
     void UpdateCapture();
     void UpdateCapturePoint(CPoint point);
-    afx_msg void OnTimer(UINT nIDEvent);
+    afx_msg void OnTimer(UINT_PTR nIDEvent);
     afx_msg void OnPopupApplicationHelp();
     afx_msg void OnPopupApplicationEasymove();
     afx_msg void OnUpdatePopupApplicationEasymove(CCmdUI* pCmdUI);
