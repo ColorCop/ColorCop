@@ -2943,7 +2943,7 @@ void CColorCopDlg::UpdateCapture() {
     }
 }
 
-void CColorCopDlg::OnTimer(UINT nIDEvent) {
+void CColorCopDlg::OnTimer(UINT_PTR nIDEvent) {
     // this allows animations to be magnified and eyedropped
     CString strStatus;
     switch (nIDEvent) {
