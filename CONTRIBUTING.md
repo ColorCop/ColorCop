@@ -9,7 +9,7 @@ This document describes the development workflow, testing expectations, architec
 ### Requirements
 
 - Windows 10 or Windows 11
-- Visual Studio with the **v145** C++ toolset and MFC components installed
+- Visual Studio with the **v145** C++ toolset and MFC components installed (import the repository's `.vsconfig` in **Visual Studio Installer → More → Import configuration**, or install when prompted upon opening `ColorCop.slnx`)
 - [vcpkg](https://github.com/microsoft/vcpkg) — manages C++ dependencies using `vcpkg.json`
 - [just](https://github.com/casey/just) — runs `just test` and `just lint` locally
 
