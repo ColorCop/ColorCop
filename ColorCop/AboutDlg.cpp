@@ -16,23 +16,15 @@ BEGIN_MESSAGE_MAP(CAboutDlg, CDialog)
     ON_NOTIFY(NM_RETURN, IDC_MAILLINK, &CAboutDlg::OnLinkClicked)
 END_MESSAGE_MAP()
 
-CAboutDlg::CAboutDlg() : CDialog(CAboutDlg::IDD) {
-}
+CAboutDlg::CAboutDlg() : CDialog(IDD_ABOUTBOX) {}
 
 // cppcheck-suppress constParameterPointer
 void CAboutDlg::OnLinkClicked(NMHDR* pNMHDR, LRESULT* pResult) {
     const auto* pLink = reinterpret_cast<const NMLINK*>(pNMHDR);
     const CString url = pLink->item.szUrl;
 
-    if (url.Left(8).CompareNoCase(L"https://") == 0 ||
-        url.Left(7).CompareNoCase(L"mailto:") == 0) {
-        ShellExecute(
-            GetSafeHwnd(),
-            L"open",
-            url,
-            nullptr,
-            nullptr,
-            SW_SHOWNORMAL);
+    if (url.Left(8).CompareNoCase(L"https://") == 0 || url.Left(7).CompareNoCase(L"mailto:") == 0) {
+        ShellExecute(GetSafeHwnd(), L"open", url, nullptr, nullptr, SW_SHOWNORMAL);
     }
 
     *pResult = 0;

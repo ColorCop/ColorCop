@@ -11,8 +11,6 @@ class CAboutDlg : public CDialog {
  public:
     CAboutDlg();
 
-    enum { IDD = IDD_ABOUTBOX };
-
  protected:
     afx_msg void OnLinkClicked(NMHDR* pNMHDR, LRESULT* pResult);
 
