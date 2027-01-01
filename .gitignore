@@ -8,6 +8,10 @@ ColorCop/installer/version.iss
 *.o
 *.obj
 
+# .NET build artifacts
+**/bin/
+**/obj/
+
 # ignore visual studio temporary files
 .vs/
 
