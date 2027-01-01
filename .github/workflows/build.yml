@@ -58,6 +58,9 @@ jobs:
           & "$llvm\clang-tidy.exe" --version
           & "$llvm\clang-cl.exe" --version
 
+      - name: Restore .NET dependencies
+        run: dotnet restore ColorCopUITests/ColorCopUITests.csproj
+
       - name: Build using build.cmd
         run: ./build.cmd
 
