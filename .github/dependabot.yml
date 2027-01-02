@@ -6,6 +6,11 @@ updates:
     schedule:
       interval: monthly
 
+  - package-ecosystem: nuget
+    directory: "/ColorCopUITests"
+    schedule:
+      interval: monthly
+
   - package-ecosystem: pip
     directory: "/"
     schedule:
