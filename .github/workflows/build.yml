@@ -113,7 +113,7 @@ jobs:
 
       - name: Build Installer
         if: github.ref_type != 'tag' && !(github.event_name == 'workflow_dispatch' && inputs.release_test)
-        uses: Minionguyjpro/Inno-Setup-Action@v1.3.0
+        uses: Minionguyjpro/Inno-Setup-Action@v1.3.1
         with:
           path: ColorCop\installer\colorcop.iss
           options: /O+
@@ -237,7 +237,7 @@ jobs:
           Write-Host "Downloaded vc_redist.x86.exe version: $ver"
 
       - name: Build Installer
-        uses: Minionguyjpro/Inno-Setup-Action@v1.3.0
+        uses: Minionguyjpro/Inno-Setup-Action@v1.3.1
         with:
           path: ColorCop\installer\colorcop.iss
           options: /O+
